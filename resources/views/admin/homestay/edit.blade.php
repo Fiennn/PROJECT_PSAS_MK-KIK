@@ -118,6 +118,21 @@
                     @endif
                 </div>
 
+                @include('partials.homestay-payout-fields', [
+                    'homestay' => $homestay,
+                ])
+
+                @include('partials.coordinate-picker', [
+                    'lat' => $homestay->latitude,
+                    'lng' => $homestay->longitude,
+                    'radarEnabled' => (bool) ($homestay->arShelter?->is_aktif || ($homestay->latitude && $homestay->longitude)),
+                    'showToggle' => true,
+                    'showRadarMeta' => true,
+                    'radarKategori' => $homestay->arShelter?->kategori ?? 'Homestay',
+                    'radarKecamatan' => $homestay->arShelter?->kecamatan ?? '',
+                    'radarDesa' => $homestay->arShelter?->desa ?? '',
+                ])
+
                 <!-- Action Footer -->
                 <div class="flex items-center justify-end gap-3 pt-6 border-t border-stone-200">
                     <x-button :href="route('admin.homestay.show', $homestay)" variant="secondary">Batal</x-button>

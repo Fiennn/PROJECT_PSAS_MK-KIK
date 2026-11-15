@@ -114,6 +114,19 @@
                     @endif
                 </div>
 
+                @include('partials.homestay-payout-fields', [
+                    'homestay' => null,
+                ])
+
+                @include('partials.coordinate-picker', [
+                    'lat' => null,
+                    'lng' => null,
+                    'radarEnabled' => true,
+                    'showToggle' => true,
+                    'showRadarMeta' => true,
+                    'radarKategori' => 'Homestay',
+                ])
+
                 <!-- Action Footer -->
                 <div class="flex items-center justify-end gap-3 pt-6 border-t border-stone-200">
                     <x-button :href="route('admin.homestay.index')" variant="secondary">Batal</x-button>

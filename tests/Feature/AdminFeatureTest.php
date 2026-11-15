@@ -211,7 +211,7 @@ class AdminFeatureTest extends TestCase
             ->assertRedirect(route('admin.pembayaran.show', $payment));
 
         $this->assertSame(StatusPembayaran::Terverifikasi, $payment->fresh()->status_verifikasi);
-        $this->assertSame(StatusBooking::MenungguVerifikasi, $booking->fresh()->status);
+        $this->assertSame(StatusBooking::Dikonfirmasi, $booking->fresh()->status);
     }
 
     public function test_admin_cannot_verify_payment_twice(): void
@@ -230,11 +230,15 @@ class AdminFeatureTest extends TestCase
         [$booking, $payment] = $this->bookingWithPayment();
 
         $this->actingAs($admin)
-            ->patch(route('admin.pembayaran.reject', $payment))
+            ->patch(route('admin.pembayaran.reject', $payment), [
+                'catatan_penolakan' => 'Foto struk terlalu buram untuk diverifikasi.',
+            ])
             ->assertRedirect(route('admin.pembayaran.show', $payment));
 
         $this->assertSame(StatusPembayaran::Ditolak, $payment->fresh()->status_verifikasi);
+        $this->assertSame('Foto struk terlalu buram untuk diverifikasi.', $payment->fresh()->catatan_penolakan);
         $this->assertSame(StatusBooking::MenungguPembayaran, $booking->fresh()->status);
+        $this->assertSame('Foto struk terlalu buram untuk diverifikasi.', $booking->fresh()->catatan_penolakan);
     }
 
     public function test_rejecting_payment_does_not_change_already_confirmed_booking(): void

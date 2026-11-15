@@ -2,7 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Enums\StatusVerifikasi;
 use App\Models\ArShelter;
+use App\Models\Homestay;
+use App\Services\RadarService;
 use Illuminate\Database\Seeder;
 
 class ArShelterSeeder extends Seeder
@@ -467,11 +470,144 @@ class ArShelterSeeder extends Seeder
             ],
         ];
 
-        foreach ($shelters as $data) {
+        $landmarks = [
+            [
+                'kode_shelter' => 'POS-001',
+                'nama' => 'Posko Pokdarwis Ketenger',
+                'kategori' => 'Pos Pokdarwis & Wisata',
+                'tipe_shelter' => 'pos_wisata',
+                'kecamatan' => 'BATURRADEN',
+                'desa' => 'KETENGER',
+                'alamat' => 'Pusat Informasi Desa Wisata Ketenger, Jl. Raya Barat Baturraden',
+                'deskripsi' => 'Titik kumpul resmi Pokdarwis Ketenger untuk informasi homestay warga, pemandu lokal, dan bantuan perjalanan wisatawan.',
+                'latitude' => -7.3282500,
+                'longitude' => 109.2259100,
+                'elevasi_mdpl' => 540,
+                'no_hp' => '081391624552',
+                'jam_operasional' => '08.00 - 20.00 WIB',
+                'is_mitra_pokdarwis' => true,
+                'is_aktif' => true,
+            ],
+            [
+                'kode_shelter' => 'POS-002',
+                'nama' => 'Gerbang Lokawisata Baturraden',
+                'kategori' => 'Pos Pokdarwis & Wisata',
+                'tipe_shelter' => 'pos_wisata',
+                'kecamatan' => 'BATURRADEN',
+                'desa' => 'KARANGMANGU',
+                'alamat' => 'Kawasan Terminal & Pintu Utama Lokawisata Baturraden',
+                'deskripsi' => 'Patokan utama kawasan wisata lereng Gunung Slamet dengan akses dekat menuju deretan villa, cottage, dan homestay desa.',
+                'latitude' => -7.3128900,
+                'longitude' => 109.2291200,
+                'elevasi_mdpl' => 660,
+                'jam_operasional' => '07.00 - 17.00 WIB',
+                'is_mitra_pokdarwis' => true,
+                'is_aktif' => true,
+            ],
+            [
+                'kode_shelter' => 'POS-003',
+                'nama' => 'Shelter Wisata Curug Telu',
+                'kategori' => 'Pos Pokdarwis & Wisata',
+                'tipe_shelter' => 'pos_wisata',
+                'kecamatan' => 'BATURRADEN',
+                'desa' => 'KARANGSALAM LOR',
+                'alamat' => 'Area Parkir & Pos Tiket Curug Telu, Desa Karangsalam',
+                'deskripsi' => 'Posko wisata alam air terjun Curug Telu dan Sendang Bidadari yang dikelola oleh pemuda Karang Taruna dan Pokdarwis Karangsalam.',
+                'latitude' => -7.3177200,
+                'longitude' => 109.2397800,
+                'elevasi_mdpl' => 590,
+                'jam_operasional' => '07.30 - 16.30 WIB',
+                'is_mitra_pokdarwis' => true,
+                'is_aktif' => true,
+            ],
+            [
+                'kode_shelter' => 'POS-004',
+                'nama' => 'Pos Pantau Hutan Pinus Limpakuwus',
+                'kategori' => 'Pos Pokdarwis & Wisata',
+                'tipe_shelter' => 'pos_wisata',
+                'kecamatan' => 'SUMBANG',
+                'desa' => 'LIMPAKUWUS',
+                'alamat' => 'Kawasan Wana Wisata Hutan Pinus Limpakuwus, Sumbang',
+                'deskripsi' => 'Shelter orientasi kawasan ekowisata hutan pinus, area camping, dan akses menuju desa wisata Sumbang.',
+                'latitude' => -7.3065400,
+                'longitude' => 109.2512900,
+                'elevasi_mdpl' => 735,
+                'jam_operasional' => '08.00 - 17.00 WIB',
+                'is_mitra_pokdarwis' => true,
+                'is_aktif' => true,
+            ],
+            [
+                'kode_shelter' => 'POS-005',
+                'nama' => 'Shelter Gerbang Curug Cipendok',
+                'kategori' => 'Pos Pokdarwis & Wisata',
+                'tipe_shelter' => 'pos_wisata',
+                'kecamatan' => 'CILONGOK',
+                'desa' => 'KARANGTENGAH',
+                'alamat' => 'Pintu Masuk Kawasan Wisata Curug Cipendok, Cilongok',
+                'deskripsi' => 'Patokan gerbang timur menuju kawasan air terjun Cipendok, Menggala Ranch, dan penginapan perbukitan Cilongok.',
+                'latitude' => -7.3421800,
+                'longitude' => 109.1328400,
+                'elevasi_mdpl' => 620,
+                'jam_operasional' => '07.30 - 16.30 WIB',
+                'is_mitra_pokdarwis' => true,
+                'is_aktif' => true,
+            ],
+        ];
+
+        $elevationByDistrict = [
+            'BATURRADEN' => 620,
+            'KEDUNG BANTENG' => 580,
+            'SUMBANG' => 710,
+            'CILONGOK' => 590,
+            'BANYUMAS' => 65,
+            'SOKARAJA' => 75,
+            'KEMBARAN' => 85,
+            'AJIBARANG' => 110,
+        ];
+
+        foreach ($shelters as $index => $data) {
+            $kode = sprintf('SHL-%03d', $index + 1);
+            $elevasi = $elevationByDistrict[$data['kecamatan']] ?? 95;
+
             ArShelter::updateOrCreate(
                 ['nama' => $data['nama']],
-                $data
+                array_merge($data, [
+                    'kode_shelter' => $kode,
+                    'tipe_shelter' => 'penginapan',
+                    'elevasi_mdpl' => $elevasi,
+                    'jam_operasional' => 'Check-in 14.00 / Check-out 12.00 WIB',
+                    'deskripsi' => $data['kategori'].' binaan Pokdarwis di Desa '.ucwords(strtolower($data['desa'])).', Kec. '.ucwords(strtolower($data['kecamatan'])).', Kab. Banyumas.',
+                    'is_aktif' => true,
+                ])
             );
         }
+
+        foreach ($landmarks as $landmark) {
+            ArShelter::updateOrCreate(
+                ['nama' => $landmark['nama']],
+                $landmark
+            );
+        }
+
+        // Hubungkan seluruh homestay terdaftar yang sudah memiliki koordinat GPS ke Radar AR
+        $radarService = app(RadarService::class);
+        Homestay::query()
+            ->where('status_verifikasi', StatusVerifikasi::Disetujui->value)
+            ->whereNotNull('latitude')
+            ->whereNotNull('longitude')
+            ->get()
+            ->each(function (Homestay $homestay) use ($radarService) {
+                $radarService->syncHomestayToShelter(
+                    $homestay,
+                    (float) $homestay->latitude,
+                    (float) $homestay->longitude,
+                    true,
+                    [
+                        'kategori' => 'Homestay',
+                        'kecamatan' => 'BATURRADEN',
+                        'desa' => 'KARANGSALAM',
+                    ]
+                );
+            });
     }
 }

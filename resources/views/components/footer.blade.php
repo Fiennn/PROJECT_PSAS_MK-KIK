@@ -43,7 +43,10 @@
                         </li>
                     @endif
                     <li>
-                        <a href="{{ request()->routeIs('home') ? '#paket' : route('home') . '#paket' }}" class="hover:text-emerald-400 transition-colors">Paket Wisata Desa</a>
+                        <a href="{{ route('radar.index') }}" class="hover:text-emerald-400 transition-colors">Radar AR Banyumas</a>
+                    </li>
+                    <li>
+                        <a href="{{ route('paket.index') }}" class="hover:text-emerald-400 transition-colors">Paket Wisata Desa</a>
                     </li>
                     <li>
                         <a href="{{ request()->routeIs('home') ? '#keunggulan' : route('home') . '#keunggulan' }}" class="hover:text-emerald-400 transition-colors">Standar Layanan</a>

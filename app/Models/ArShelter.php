@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ArShelter extends Model
 {
@@ -13,29 +15,54 @@ class ArShelter extends Model
 
     protected $primaryKey = 'id_shelter';
 
-    public $timestamps = false;
+    public $timestamps = true;
 
     protected $fillable = [
+        'id_homestay',
+        'kode_shelter',
         'nama',
         'kategori',
+        'tipe_shelter',
         'kecamatan',
         'desa',
         'alamat',
+        'deskripsi',
         'latitude',
         'longitude',
+        'elevasi_mdpl',
         'no_telepon',
         'no_hp',
         'instagram',
+        'jam_operasional',
         'is_mitra_pokdarwis',
+        'is_aktif',
     ];
 
     protected function casts(): array
     {
         return [
+            'id_homestay' => 'integer',
             'latitude' => 'float',
             'longitude' => 'float',
+            'elevasi_mdpl' => 'integer',
             'is_mitra_pokdarwis' => 'boolean',
+            'is_aktif' => 'boolean',
         ];
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'id_shelter';
+    }
+
+    public function scopeAktif(Builder $query): Builder
+    {
+        return $query->where('is_aktif', true);
+    }
+
+    public function homestay(): BelongsTo
+    {
+        return $this->belongsTo(Homestay::class, 'id_homestay', 'id_homestay');
     }
 
     /**

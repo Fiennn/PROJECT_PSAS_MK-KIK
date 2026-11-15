@@ -27,6 +27,10 @@ class Booking extends Model
         'jumlah_tamu',
         'total_harga',
         'status',
+        'batas_bayar_at',
+        'checked_in_at',
+        'catatan_tamu',
+        'catatan_penolakan',
     ];
 
     protected function casts(): array
@@ -38,6 +42,8 @@ class Booking extends Model
             'jumlah_tamu' => 'integer',
             'total_harga' => 'decimal:2',
             'status' => StatusBooking::class,
+            'batas_bayar_at' => 'datetime',
+            'checked_in_at' => 'datetime',
         ];
     }
 

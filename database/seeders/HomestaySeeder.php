@@ -99,6 +99,8 @@ class HomestaySeeder extends Seeder
                 'nama' => 'Homestay Baturraden Asri',
                 'deskripsi' => 'Homestay kayu alami di lereng Gunung Slamet dengan pemandangan sawah terasering dan udara pegunungan yang sejuk. Sangat dekat dengan Lokawisata Baturraden.',
                 'alamat' => 'Desa Karangsalam, Baturraden, Banyumas, Jawa Tengah',
+                'latitude' => -7.3264500,
+                'longitude' => 109.2298500,
                 'status' => StatusVerifikasi::Disetujui,
                 'fasilitas' => ['WiFi Gratis', 'Parkir Kendaraan', 'Sarapan Pagi', 'Air Panas', 'Pemandangan Sawah'],
                 'kamar' => [
@@ -130,6 +132,8 @@ class HomestaySeeder extends Seeder
                     'id_pemilik' => $data['pemilik']->id_pemilik,
                     'deskripsi' => $data['deskripsi'],
                     'alamat' => $data['alamat'],
+                    'latitude' => $data['latitude'] ?? null,
+                    'longitude' => $data['longitude'] ?? null,
                     'status_verifikasi' => $data['status']->value,
                 ]
             );

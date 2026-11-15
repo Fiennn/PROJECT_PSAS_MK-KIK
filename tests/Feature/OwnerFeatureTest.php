@@ -235,10 +235,36 @@ class OwnerFeatureTest extends TestCase
         ]);
 
         $this->actingAs($user)
-            ->patch(route('pemilik.booking.reject', $booking))
+            ->patch(route('pemilik.booking.reject', $booking), [
+                'catatan_penolakan' => 'Kamar sedang direnovasi darurat.',
+            ])
             ->assertRedirect(route('pemilik.booking.show', $booking));
 
         $this->assertSame(StatusBooking::Ditolak, $booking->fresh()->status);
+        $this->assertSame('Kamar sedang direnovasi darurat.', $booking->fresh()->catatan_penolakan);
+    }
+
+    public function test_owner_can_scan_ticket_and_mark_confirmed_booking_as_checked_in(): void
+    {
+        [$user, $pemilik] = $this->owner();
+        $homestay = $this->homestayFor($pemilik);
+        $booking = Booking::factory()->create([
+            'id_kamar' => Kamar::factory()->create(['id_homestay' => $homestay->id_homestay]),
+            'status' => StatusBooking::Dikonfirmasi->value,
+        ]);
+
+        $code = 'HSG-'.str_pad((string) $booking->id_booking, 5, '0', STR_PAD_LEFT);
+
+        $this->actingAs($user)
+            ->get(route('pemilik.booking.scan', $code))
+            ->assertRedirect(route('pemilik.booking.show', $booking))
+            ->assertSessionHas('success');
+
+        $this->actingAs($user)
+            ->patch(route('pemilik.booking.check-in', $booking))
+            ->assertRedirect(route('pemilik.booking.show', $booking));
+
+        $this->assertNotNull($booking->fresh()->checked_in_at);
     }
 
     public function test_owner_can_complete_booking_only_after_checkout_date(): void

@@ -22,6 +22,7 @@ class User extends Authenticatable
         'password',
         'role',
         'email',
+        'foto_profil',
         'status_aktif',
     ];
 
@@ -53,6 +54,27 @@ class User extends Authenticatable
         return $this->wisatawan?->nama_wisatawan
             ?? $this->pemilikHomestay?->nama_pemilik
             ?? $this->username;
+    }
+
+    public function initials(): string
+    {
+        $words = preg_split('/\s+/', trim($this->displayName())) ?: [];
+        $initials = collect($words)
+            ->filter()
+            ->take(2)
+            ->map(fn (string $word) => mb_strtoupper(mb_substr($word, 0, 1)))
+            ->implode('');
+
+        return $initials !== '' ? $initials : 'HG';
+    }
+
+    public function avatarUrl(): ?string
+    {
+        if (! $this->foto_profil) {
+            return null;
+        }
+
+        return route('profil.avatar', $this);
     }
 
     public function dashboardUrl(): string

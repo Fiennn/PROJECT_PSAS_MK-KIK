@@ -13,9 +13,9 @@
     @endif
 
     <!-- Informasi Utama Homestay -->
-    <div class="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-        <div class="flex items-center gap-2 pb-4 border-b border-stone-100 mb-6">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-[#13391b]">
+    <div class="rounded-3xl bg-white p-6 sm:p-8 shadow-soft">
+        <div class="flex items-center gap-3 mb-6">
+            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 text-[#13391b]">
                 <span class="material-symbols-outlined text-lg">home_work</span>
             </span>
             <div>
@@ -53,10 +53,10 @@
     </div>
 
     <!-- Pilihan Fasilitas -->
-    <div class="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-        <div class="flex items-center justify-between pb-4 border-b border-stone-100 mb-6">
-            <div class="flex items-center gap-2">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-[#ea580c]">
+    <div class="rounded-3xl bg-white p-6 sm:p-8 shadow-soft">
+        <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-50 text-[#ea580c]">
                     <span class="material-symbols-outlined text-lg">check_circle</span>
                 </span>
                 <div>
@@ -68,7 +68,7 @@
 
         <div class="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
             @foreach ($fasilitas as $facility)
-                <label class="relative flex cursor-pointer items-center gap-3 rounded-2xl border border-stone-200 p-3.5 text-xs font-semibold text-stone-800 transition hover:border-emerald-400 hover:bg-emerald-50/30">
+                <label class="relative flex cursor-pointer items-center gap-3 rounded-2xl bg-[#faf9f5] p-3.5 text-xs font-semibold text-stone-800 transition hover:bg-emerald-50">
                     <input
                         type="checkbox"
                         name="fasilitas[]"
@@ -84,6 +84,21 @@
             <p class="mt-2 text-xs text-red-600">{{ $message }}</p>
         @enderror
     </div>
+
+    @include('partials.homestay-payout-fields', [
+        'homestay' => $isEdit ? $homestay : null,
+    ])
+
+    @include('partials.coordinate-picker', [
+        'lat' => $isEdit ? $homestay->latitude : null,
+        'lng' => $isEdit ? $homestay->longitude : null,
+        'radarEnabled' => $isEdit ? (bool) ($homestay->arShelter?->is_aktif || ($homestay->latitude && $homestay->longitude)) : false,
+        'showToggle' => true,
+        'showRadarMeta' => true,
+        'radarKategori' => $isEdit ? $homestay->arShelter?->kategori : 'Homestay',
+        'radarKecamatan' => $isEdit ? $homestay->arShelter?->kecamatan : '',
+        'radarDesa' => $isEdit ? $homestay->arShelter?->desa : '',
+    ])
 
     <!-- Tombol Simpan & Batal -->
     <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 pt-2">

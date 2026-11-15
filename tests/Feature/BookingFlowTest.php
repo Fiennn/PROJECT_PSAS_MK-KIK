@@ -446,5 +446,103 @@ class BookingFlowTest extends TestCase
             ->get(route('wisatawan.booking.ticket', $booking))
             ->assertForbidden();
     }
+
+    public function test_room_only_booking_succeeds_even_when_optional_packages_submit_zero(): void
+    {
+        [$user] = $this->wisatawanUser();
+        $kamar = $this->room(capacity: 2, price: 250000);
+        $package = PaketWisata::factory()->create([
+            'id_homestay' => $kamar->id_homestay,
+            'harga' => 75000,
+        ]);
+
+        $response = $this->actingAs($user)->post(route('wisatawan.booking.store'), [
+            'id_kamar' => $kamar->id_kamar,
+            'tgl_checkin' => now()->addDays(2)->toDateString(),
+            'tgl_checkout' => now()->addDays(4)->toDateString(),
+            'jumlah_tamu' => 1,
+            'paket' => [
+                $package->id_paket => 0,
+            ],
+            'catatan_tamu' => 'Tiba sekitar pukul 16.00 WIB.',
+        ]);
+
+        $booking = Booking::latest('id_booking')->firstOrFail();
+
+        $response->assertRedirect(route('wisatawan.booking.show', $booking));
+        $response->assertSessionHasNoErrors();
+        $this->assertSame('500000.00', (string) $booking->total_harga);
+        $this->assertSame('Tiba sekitar pukul 16.00 WIB.', $booking->catatan_tamu);
+        $this->assertNotNull($booking->batas_bayar_at);
+        $this->assertDatabaseMissing('booking_paket', ['id_booking' => $booking->id_booking]);
+    }
+
+    public function test_expired_unpaid_booking_releases_room_automatically(): void
+    {
+        [$firstUser, $firstWisatawan] = $this->wisatawanUser();
+        [$secondUser] = $this->wisatawanUser();
+        $kamar = $this->room(capacity: 2, price: 200000);
+
+        $checkin = now()->addDays(5)->toDateString();
+        $checkout = now()->addDays(7)->toDateString();
+
+        $expiredBooking = Booking::factory()->create([
+            'id_wisatawan' => $firstWisatawan->id_wisatawan,
+            'id_kamar' => $kamar->id_kamar,
+            'tgl_checkin' => $checkin,
+            'tgl_checkout' => $checkout,
+            'status' => StatusBooking::MenungguPembayaran->value,
+            'batas_bayar_at' => now()->subMinute(),
+        ]);
+
+        $response = $this->actingAs($secondUser)->post(route('wisatawan.booking.store'), [
+            'id_kamar' => $kamar->id_kamar,
+            'tgl_checkin' => $checkin,
+            'tgl_checkout' => $checkout,
+            'jumlah_tamu' => 2,
+        ]);
+
+        $response->assertSessionHasNoErrors();
+        $this->assertSame(StatusBooking::Dibatalkan, $expiredBooking->fresh()->status);
+        $this->assertNotNull($expiredBooking->fresh()->catatan_penolakan);
+        $this->assertSame(2, Booking::count());
+    }
+
+    public function test_tourist_sees_custom_homestay_payout_account_on_booking_detail(): void
+    {
+        [$user, $wisatawan] = $this->wisatawanUser();
+        $kamar = $this->room();
+        $kamar->homestay->update([
+            'nama_bank' => 'Bank Jateng',
+            'nomor_rekening' => '3-045-112233-4',
+            'atas_nama_rekening' => 'Wayan Sutarja',
+            'nomor_ewallet' => '0812-9988-7766 (DANA)',
+        ]);
+
+        $booking = Booking::factory()->create([
+            'id_wisatawan' => $wisatawan->id_wisatawan,
+            'id_kamar' => $kamar->id_kamar,
+            'status' => StatusBooking::MenungguPembayaran->value,
+            'batas_bayar_at' => now()->addHours(12),
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('wisatawan.booking.show', $booking))
+            ->assertOk()
+            ->assertSee('Bank Jateng')
+            ->assertSee('3-045-112233-4')
+            ->assertSee('Wayan Sutarja')
+            ->assertSee('0812-9988-7766 (DANA)');
+    }
+
+    public function test_guest_clicking_room_booking_redirects_to_login_with_intended_url(): void
+    {
+        $kamar = $this->room();
+        $url = route('wisatawan.booking.create', $kamar).'?checkin='.now()->addDays(2)->toDateString().'&checkout='.now()->addDays(3)->toDateString();
+
+        $this->get($url)
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('url.intended', $url);
+    }
 }
 

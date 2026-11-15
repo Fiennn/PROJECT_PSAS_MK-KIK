@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ArShelterController as AdminArShelterController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\FasilitasController as AdminFasilitasController;
 use App\Http\Controllers\Admin\HomestayVerificationController as AdminHomestayVerificationController;
@@ -17,8 +18,10 @@ use App\Http\Controllers\Pemilik\PendapatanController as PemilikPendapatanContro
 use App\Http\Controllers\Public\CatalogController;
 use App\Http\Controllers\Public\HomestayController;
 use App\Http\Controllers\Public\LandingController;
+use App\Http\Controllers\Public\PaketWisataController;
 use App\Http\Controllers\Public\RadarController;
 use App\Http\Controllers\Shared\PembayaranProofController;
+use App\Http\Controllers\Shared\ProfileController;
 
 use App\Http\Controllers\Wisatawan\BookingController;
 use App\Http\Controllers\Wisatawan\DashboardController as WisatawanDashboardController;
@@ -34,8 +37,12 @@ Route::get('/homestay/{homestay}/ketersediaan', [HomestayController::class, 'ava
     ->name('homestay.availability');
 Route::get('/homestay/{homestay}', [HomestayController::class, 'show'])->name('homestay.show');
 
+Route::get('/paket-wisata', [PaketWisataController::class, 'index'])->name('paket.index');
+Route::get('/paket-wisata/{paket}', [PaketWisataController::class, 'show'])->name('paket.show');
+
 Route::get('/radar-ar', [RadarController::class, 'index'])->name('radar.index');
 Route::get('/api/radar-shelters', [RadarController::class, 'api'])->name('radar.api');
+Route::get('/api/radar-shelters/{shelter}', [RadarController::class, 'show'])->name('radar.show');
 
 
 Route::middleware('guest')->group(function () {
@@ -56,6 +63,14 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 Route::get('/pembayaran/{pembayaran}/bukti', [PembayaranProofController::class, 'show'])
     ->middleware(['auth', 'active'])
     ->name('pembayaran.bukti');
+
+Route::get('/akun/foto/{user}', [ProfileController::class, 'avatar'])->name('profil.avatar');
+
+Route::middleware(['auth', 'active'])->group(function () {
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profil.show');
+    Route::patch('/profil', [ProfileController::class, 'update'])->name('profil.update');
+    Route::patch('/profil/password', [ProfileController::class, 'updatePassword'])->name('profil.password');
+});
 
 Route::middleware(['auth', 'active', 'role:wisatawan'])
     ->prefix('wisatawan')
@@ -102,8 +117,10 @@ Route::middleware(['auth', 'active', 'role:pemilik'])
 
         Route::get('/booking', [PemilikBookingController::class, 'index'])->name('booking.index');
         Route::post('/booking/validasi-tiket', [PemilikBookingController::class, 'validateTicket'])->name('booking.validate-ticket');
+        Route::get('/booking/tiket/{code}', [PemilikBookingController::class, 'scan'])->name('booking.scan');
         Route::get('/booking/{booking}', [PemilikBookingController::class, 'show'])->name('booking.show');
         Route::patch('/booking/{booking}/konfirmasi', [PemilikBookingController::class, 'confirm'])->name('booking.confirm');
+        Route::patch('/booking/{booking}/check-in', [PemilikBookingController::class, 'checkIn'])->name('booking.check-in');
         Route::patch('/booking/{booking}/tolak', [PemilikBookingController::class, 'reject'])->name('booking.reject');
         Route::patch('/booking/{booking}/selesai', [PemilikBookingController::class, 'complete'])->name('booking.complete');
 
@@ -138,6 +155,12 @@ Route::middleware(['auth', 'active', 'role:admin'])
         Route::post('/fasilitas', [AdminFasilitasController::class, 'store'])->name('fasilitas.store');
         Route::patch('/fasilitas/{fasilitas}', [AdminFasilitasController::class, 'update'])->name('fasilitas.update');
         Route::delete('/fasilitas/{fasilitas}', [AdminFasilitasController::class, 'destroy'])->name('fasilitas.destroy');
+
+        Route::resource('radar-shelter', AdminArShelterController::class)
+            ->except(['show'])
+            ->parameters(['radar-shelter' => 'shelter'])
+            ->names('radar');
+        Route::patch('/radar-shelter/{shelter}/status', [AdminArShelterController::class, 'toggleStatus'])->name('radar.toggle');
 
         Route::get('/laporan/booking', [AdminLaporanController::class, 'booking'])->name('laporan.booking');
         Route::get('/laporan/pendapatan', [AdminLaporanController::class, 'pendapatan'])->name('laporan.pendapatan');

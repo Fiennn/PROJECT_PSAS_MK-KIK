@@ -23,6 +23,7 @@ class Pembayaran extends Model
         'bukti_transfer',
         'tgl_bayar',
         'status_verifikasi',
+        'catatan_penolakan',
     ];
 
     protected function casts(): array

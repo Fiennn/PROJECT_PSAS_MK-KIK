@@ -8,6 +8,7 @@ use App\Enums\StatusVerifikasi;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Homestay;
+use App\Services\BookingService;
 use App\Models\Ulasan;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,6 +24,7 @@ class HomestayController extends Controller
         $homestay->load([
             'pemilik',
             'fasilitas',
+            'arShelter',
             'kamar' => fn ($query) => $query->where('status', StatusKamar::Tersedia->value),
             'paket',
         ]);
@@ -42,9 +44,10 @@ class HomestayController extends Controller
         return view('public.homestay-show', compact('homestay', 'averageRating', 'reviewCount', 'reviews'));
     }
 
-    public function availability(Request $request, Homestay $homestay): JsonResponse
+    public function availability(Request $request, Homestay $homestay, BookingService $bookingService): JsonResponse
     {
         abort_unless($homestay->status_verifikasi === StatusVerifikasi::Disetujui, 404);
+        $bookingService->expireOverdueBookings();
 
         try {
             $validated = $request->validate([

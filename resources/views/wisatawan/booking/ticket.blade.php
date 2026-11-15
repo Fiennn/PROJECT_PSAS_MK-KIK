@@ -43,7 +43,14 @@
                 <span class="material-symbols-outlined text-lg">arrow_back</span>
                 Kembali ke Detail Pesanan
             </a>
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+                @if ($booking->kamar?->homestay?->arShelter?->is_aktif)
+                    <a href="{{ route('radar.index', ['target' => $booking->kamar->homestay->arShelter->id_shelter]) }}"
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13391b] text-white text-sm font-semibold hover:bg-[#0e2c14] transition shadow-sm">
+                        <span class="material-symbols-outlined text-orange-300 text-lg">radar</span>
+                        Arah Radar AR
+                    </a>
+                @endif
                 <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($booking->kamar->homestay->nama_homestay . ' ' . $booking->kamar->homestay->alamat) }}"
                    target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-800 text-sm font-semibold hover:bg-stone-50 transition shadow-sm">

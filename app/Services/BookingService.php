@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\StatusBooking;
 use App\Enums\StatusKamar;
+use App\Enums\StatusPembayaran;
 use App\Enums\StatusVerifikasi;
 use App\Models\Booking;
 use App\Models\Kamar;
@@ -63,6 +64,8 @@ class BookingService
                 ]);
             }
 
+            $this->expireOverdueBookings($room->id_kamar);
+
             $overlap = Booking::query()
                 ->where('id_kamar', $room->id_kamar)
                 ->whereIn('status', StatusBooking::activeValues())
@@ -117,6 +120,10 @@ class BookingService
                 'jumlah_tamu' => (int) $data['jumlah_tamu'],
                 'total_harga' => $total,
                 'status' => StatusBooking::MenungguPembayaran->value,
+                'batas_bayar_at' => now()->addHours(12),
+                'catatan_tamu' => isset($data['catatan_tamu']) && trim((string) $data['catatan_tamu']) !== ''
+                    ? trim((string) $data['catatan_tamu'])
+                    : null,
             ]);
 
             foreach ($packages as $packageId => $package) {
@@ -131,5 +138,23 @@ class BookingService
 
             return $booking->load(['kamar.homestay', 'paket', 'pembayaran']);
         }, 3);
+    }
+
+    /**
+     * Auto-cancel unpaid bookings whose 12-hour payment deadline has passed
+     * (without touching bookings that already submitted payment proof awaiting admin verification).
+     */
+    public function expireOverdueBookings(?int $kamarId = null): int
+    {
+        return Booking::query()
+            ->when($kamarId !== null, fn ($query) => $query->where('id_kamar', $kamarId))
+            ->where('status', StatusBooking::MenungguPembayaran->value)
+            ->whereNotNull('batas_bayar_at')
+            ->where('batas_bayar_at', '<=', now())
+            ->whereDoesntHave('pembayaran', fn ($query) => $query->where('status_verifikasi', StatusPembayaran::Menunggu->value))
+            ->update([
+                'status' => StatusBooking::Dibatalkan->value,
+                'catatan_penolakan' => 'Kedaluwarsa otomatis setelah melewati batas waktu pembayaran 12 jam.',
+            ]);
     }
 }

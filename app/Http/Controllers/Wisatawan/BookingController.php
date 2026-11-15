@@ -18,8 +18,10 @@ use Illuminate\View\View;
 
 class BookingController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, BookingService $bookingService): View
     {
+        $bookingService->expireOverdueBookings();
+
         $wisatawan = $request->user()->wisatawan()->firstOrFail();
 
         $status = $request->query('status');
@@ -36,10 +38,20 @@ class BookingController extends Controller
             ->paginate(8)
             ->withQueryString();
 
-        return view('wisatawan.booking.index', compact('bookings', 'status'));
+        $statusCounts = Booking::query()
+            ->where('id_wisatawan', $wisatawan->id_wisatawan)
+            ->selectRaw('status, count(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status')
+            ->map(fn ($count) => (int) $count)
+            ->all();
+
+        $statusCounts['all'] = array_sum($statusCounts);
+
+        return view('wisatawan.booking.index', compact('bookings', 'status', 'statusCounts'));
     }
 
-    public function create(Kamar $kamar): View
+    public function create(Request $request, Kamar $kamar): View
     {
         $kamar->load(['homestay.paket', 'homestay.fasilitas']);
 
@@ -49,7 +61,13 @@ class BookingController extends Controller
             404
         );
 
-        $selectedPackages = collect(old('paket', []))
+        $defaultPackages = [];
+        $requestedPackageId = $request->query('paket');
+        if (is_numeric($requestedPackageId) && $kamar->homestay->paket->contains('id_paket', (int) $requestedPackageId)) {
+            $defaultPackages[(int) $requestedPackageId] = max(1, min(20, (int) $request->query('qty', 1)));
+        }
+
+        $selectedPackages = collect(old('paket', $defaultPackages))
             ->filter(fn ($quantity, $packageId) => is_numeric($packageId) && (int) $quantity > 0)
             ->mapWithKeys(fn ($quantity, $packageId) => [(string) $packageId => (int) $quantity])
             ->all();
@@ -71,8 +89,11 @@ class BookingController extends Controller
             ->with('success', 'Pemesanan berhasil dibuat. Silakan unggah bukti pembayaran.');
     }
 
-    public function show(Booking $booking): View
+    public function show(Booking $booking, BookingService $bookingService): View
     {
+        $bookingService->expireOverdueBookings($booking->id_kamar);
+        $booking->refresh();
+
         $this->authorize('view', $booking);
 
         $booking->load([
@@ -110,6 +131,7 @@ class BookingController extends Controller
         $booking->load([
             'wisatawan.user',
             'kamar.homestay.pemilik.user',
+            'kamar.homestay.arShelter',
             'paket',
             'pembayaran' => fn ($query) => $query->where('status_verifikasi', 'terverifikasi')->orderByDesc('id_pembayaran'),
         ]);

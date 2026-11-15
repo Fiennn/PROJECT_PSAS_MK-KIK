@@ -19,7 +19,8 @@ class StoreBookingRequest extends FormRequest
             'tgl_checkout' => ['required', 'date', 'after:tgl_checkin'],
             'jumlah_tamu' => ['required', 'integer', 'min:1', 'max:20'],
             'paket' => ['nullable', 'array'],
-            'paket.*' => ['integer', 'min:1', 'max:20'],
+            'paket.*' => ['nullable', 'integer', 'min:0', 'max:20'],
+            'catatan_tamu' => ['nullable', 'string', 'max:500'],
         ];
     }
 
@@ -36,8 +37,9 @@ class StoreBookingRequest extends FormRequest
             'jumlah_tamu.min' => 'Jumlah tamu minimal 1 orang.',
             'jumlah_tamu.max' => 'Jumlah tamu terlalu banyak.',
             'paket.*.integer' => 'Jumlah peserta paket harus berupa angka.',
-            'paket.*.min' => 'Jumlah peserta paket minimal 1 orang.',
+            'paket.*.min' => 'Jumlah peserta paket tidak boleh kurang dari 0.',
             'paket.*.max' => 'Jumlah peserta paket terlalu banyak.',
+            'catatan_tamu.max' => 'Catatan tamu maksimal 500 karakter.',
         ];
     }
 }

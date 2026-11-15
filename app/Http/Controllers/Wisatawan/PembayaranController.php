@@ -40,7 +40,10 @@ class PembayaranController extends Controller
                     'status_verifikasi' => StatusPembayaran::Menunggu->value,
                 ]);
 
-                $booking->update(['status' => StatusBooking::MenungguVerifikasi->value]);
+                $booking->update([
+                    'status' => StatusBooking::MenungguVerifikasi->value,
+                    'catatan_penolakan' => null,
+                ]);
             });
         } catch (Throwable $exception) {
             Storage::disk('local')->delete($path);

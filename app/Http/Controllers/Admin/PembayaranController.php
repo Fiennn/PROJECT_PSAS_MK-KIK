@@ -7,6 +7,7 @@ use App\Enums\StatusPembayaran;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Pembayaran;
+use App\Services\BookingService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -15,8 +16,10 @@ use Illuminate\View\View;
 
 class PembayaranController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, BookingService $bookingService): View
     {
+        $bookingService->expireOverdueBookings();
+
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'status' => ['nullable', Rule::in(array_column(StatusPembayaran::cases(), 'value'))],
@@ -59,29 +62,60 @@ class PembayaranController extends Controller
     {
         $this->authorize('verify', $pembayaran);
 
-        $pembayaran->update(['status_verifikasi' => StatusPembayaran::Terverifikasi->value]);
-
-        return redirect()
-            ->route('admin.pembayaran.show', $pembayaran)
-            ->with('success', 'Pembayaran terverifikasi. Pemilik homestay sekarang dapat mengonfirmasi pesanan.');
-    }
-
-    public function reject(Pembayaran $pembayaran): RedirectResponse
-    {
-        $this->authorize('reject', $pembayaran);
-
         DB::transaction(function () use ($pembayaran) {
-            $pembayaran->update(['status_verifikasi' => StatusPembayaran::Ditolak->value]);
+            $pembayaran->update([
+                'status_verifikasi' => StatusPembayaran::Terverifikasi->value,
+                'catatan_penolakan' => null,
+            ]);
 
             $booking = $pembayaran->booking()->lockForUpdate()->firstOrFail();
 
-            if ($booking->status === StatusBooking::MenungguVerifikasi) {
-                $booking->update(['status' => StatusBooking::MenungguPembayaran->value]);
+            if (in_array($booking->status, [StatusBooking::MenungguVerifikasi, StatusBooking::MenungguPembayaran], true)) {
+                $booking->update([
+                    'status' => StatusBooking::Dikonfirmasi->value,
+                    'catatan_penolakan' => null,
+                ]);
             }
         });
 
         return redirect()
             ->route('admin.pembayaran.show', $pembayaran)
-            ->with('success', 'Pembayaran ditolak. Pesanan dikembalikan ke status menunggu pembayaran agar tamu dapat mengunggah ulang bukti.');
+            ->with('success', 'Pembayaran terverifikasi. Reservasi otomatis Dikonfirmasi dan E-Tiket wisatawan langsung aktif.');
+    }
+
+    public function reject(Request $request, Pembayaran $pembayaran): RedirectResponse
+    {
+        $this->authorize('reject', $pembayaran);
+
+        $validated = $request->validate([
+            'catatan_penolakan' => ['nullable', 'string', 'max:500'],
+        ], [
+            'catatan_penolakan.max' => 'Alasan penolakan maksimal 500 karakter.',
+        ]);
+
+        $reason = isset($validated['catatan_penolakan']) && trim($validated['catatan_penolakan']) !== ''
+            ? trim($validated['catatan_penolakan'])
+            : 'Bukti pembayaran belum valid atau nominal transfer tidak sesuai. Silakan unggah ulang bukti yang jelas.';
+
+        DB::transaction(function () use ($pembayaran, $reason) {
+            $pembayaran->update([
+                'status_verifikasi' => StatusPembayaran::Ditolak->value,
+                'catatan_penolakan' => $reason,
+            ]);
+
+            $booking = $pembayaran->booking()->lockForUpdate()->firstOrFail();
+
+            if ($booking->status === StatusBooking::MenungguVerifikasi) {
+                $booking->update([
+                    'status' => StatusBooking::MenungguPembayaran->value,
+                    'batas_bayar_at' => now()->addHours(12),
+                    'catatan_penolakan' => $reason,
+                ]);
+            }
+        });
+
+        return redirect()
+            ->route('admin.pembayaran.show', $pembayaran)
+            ->with('success', 'Pembayaran ditolak. Pesanan dikembalikan ke status menunggu pembayaran dengan alasan penolakan untuk wisatawan.');
     }
 }

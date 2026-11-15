@@ -6,16 +6,18 @@ use App\Enums\StatusBooking;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Homestay;
+use App\Services\BookingService;
 use App\Services\TicketService;
 use Illuminate\Http\RedirectResponse;
-
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class BookingController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, BookingService $bookingService): View
     {
+        $bookingService->expireOverdueBookings();
+
         $pemilik = $request->user()->pemilikHomestay()->firstOrFail();
         $ownerHomestays = Homestay::where('id_pemilik', $pemilik->id_pemilik)->orderBy('nama_homestay')->get();
         $homestayIds = $ownerHomestays->pluck('id_homestay');
@@ -69,6 +71,18 @@ class BookingController extends Controller
         $pemilik = $request->user()->pemilikHomestay()->firstOrFail();
         $input = (string) $request->input('kode_tiket', '');
 
+        return $this->resolveTicketRedirect($pemilik->id_pemilik, $input, $ticketService);
+    }
+
+    public function scan(Request $request, string $code, TicketService $ticketService): RedirectResponse
+    {
+        $pemilik = $request->user()->pemilikHomestay()->firstOrFail();
+
+        return $this->resolveTicketRedirect($pemilik->id_pemilik, $code, $ticketService);
+    }
+
+    private function resolveTicketRedirect(int $pemilikId, string $input, TicketService $ticketService): RedirectResponse
+    {
         $bookingId = $ticketService->parseCode($input);
 
         if (! $bookingId) {
@@ -77,7 +91,7 @@ class BookingController extends Controller
 
         $booking = Booking::query()
             ->where('id_booking', $bookingId)
-            ->whereHas('kamar.homestay', fn ($h) => $h->where('id_pemilik', $pemilik->id_pemilik))
+            ->whereHas('kamar.homestay', fn ($h) => $h->where('id_pemilik', $pemilikId))
             ->with(['wisatawan.user', 'kamar.homestay', 'pembayaran'])
             ->first();
 
@@ -94,9 +108,11 @@ class BookingController extends Controller
             ->with('success', 'E-Tiket VALID! Tamu: '.($booking->wisatawan->nama_wisatawan ?? 'Wisatawan').' (Kamar '.$booking->kamar->nama_kamar.'). Status pesanan: '.status_label($booking->status->value).'.');
     }
 
-    public function show(Booking $booking): View
-
+    public function show(Booking $booking, BookingService $bookingService): View
     {
+        $bookingService->expireOverdueBookings($booking->id_kamar);
+        $booking->refresh();
+
         $this->authorize('view', $booking);
 
         $booking->load([
@@ -114,18 +130,56 @@ class BookingController extends Controller
     {
         $this->authorize('confirm', $booking);
 
-        $booking->update(['status' => StatusBooking::Dikonfirmasi->value]);
+        $booking->update([
+            'status' => StatusBooking::Dikonfirmasi->value,
+            'catatan_penolakan' => null,
+        ]);
 
         return redirect()
             ->route('pemilik.booking.show', $booking)
             ->with('success', 'Pesanan #'.$booking->id_booking.' berhasil dikonfirmasi. Kamar siap menyambut tamu pada tanggal check-in.');
     }
 
-    public function reject(Booking $booking): RedirectResponse
+    public function checkIn(Request $request, Booking $booking): RedirectResponse
+    {
+        $this->authorize('view', $booking);
+        $pemilik = $request->user()->pemilikHomestay()->firstOrFail();
+
+        abort_unless((int) $booking->kamar->homestay->id_pemilik === (int) $pemilik->id_pemilik, 403);
+
+        if ($booking->status !== StatusBooking::Dikonfirmasi) {
+            return back()->with('error', 'Check-in tamu hanya dapat dilakukan pada pesanan berstatus Dikonfirmasi.');
+        }
+
+        if ($booking->checked_in_at !== null) {
+            return back()->with('success', 'Tamu untuk reservasi #'.$booking->id_booking.' sudah tercatat check-in.');
+        }
+
+        $booking->update(['checked_in_at' => now()]);
+
+        return redirect()
+            ->route('pemilik.booking.show', $booking)
+            ->with('success', 'Tamu berhasil dicatat Check-In pada '.now()->format('d M Y, H:i').' WIB. Selamat menyambut wisatawan!');
+    }
+
+    public function reject(Request $request, Booking $booking): RedirectResponse
     {
         $this->authorize('reject', $booking);
 
-        $booking->update(['status' => StatusBooking::Ditolak->value]);
+        $validated = $request->validate([
+            'catatan_penolakan' => ['nullable', 'string', 'max:500'],
+        ], [
+            'catatan_penolakan.max' => 'Alasan penolakan maksimal 500 karakter.',
+        ]);
+
+        $reason = isset($validated['catatan_penolakan']) && trim($validated['catatan_penolakan']) !== ''
+            ? trim($validated['catatan_penolakan'])
+            : 'Pesanan ditolak oleh pengelola homestay.';
+
+        $booking->update([
+            'status' => StatusBooking::Ditolak->value,
+            'catatan_penolakan' => $reason,
+        ]);
 
         return redirect()
             ->route('pemilik.booking.show', $booking)

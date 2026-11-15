@@ -31,7 +31,9 @@ class LandingController extends Controller
             ->get();
 
         $paketWisata = PaketWisata::query()
+            ->whereHas('homestay', fn ($query) => $query->disetujui())
             ->with('homestay')
+            ->orderByDesc('id_paket')
             ->limit(4)
             ->get();
 

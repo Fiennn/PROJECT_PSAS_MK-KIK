@@ -259,16 +259,20 @@
         <p class="text-stone-500 text-sm mt-1 max-w-xl">Geser ke samping untuk menjelajahi keasrian desa binaan Pokdarwis berdasarkan suasana favoritmu.</p>
       </div>
 
-      <!-- Carousel Navigation Controls & Total Counter -->
-      <div class="flex items-center gap-3">
-        <span id="carousel-counter" class="text-xs font-bold text-stone-600 bg-stone-100 px-3.5 py-1.5 rounded-full border border-stone-200">
+      <!-- Carousel Navigation Controls, Lihat Selengkapnya & Total Counter -->
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="{{ route('homestay.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white shadow-soft text-xs font-bold text-[#13391b] hover:text-[#ea580c] transition-colors">
+          <span>Lihat Selengkapnya</span>
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+        <span id="carousel-counter" class="text-xs font-bold text-stone-600 bg-white px-3.5 py-2 rounded-full shadow-2xs">
           12 Homestay Tersedia
         </span>
         <div class="flex items-center gap-2">
-          <button type="button" id="btn-carousel-prev" onclick="scrollHomestayCarousel(-1)" class="w-10 h-10 rounded-full border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 flex items-center justify-center shadow-xs transition-all active:scale-95 hover:border-[#13391b] hover:text-[#13391b] cursor-pointer" aria-label="Geser Kiri">
+          <button type="button" id="btn-carousel-prev" onclick="scrollHomestayCarousel(-1)" class="w-10 h-10 rounded-full bg-white hover:bg-stone-50 text-stone-700 flex items-center justify-center shadow-soft transition-all active:scale-95 hover:text-[#13391b] cursor-pointer" aria-label="Geser Kiri">
             <span class="material-symbols-outlined text-xl">arrow_back</span>
           </button>
-          <button type="button" id="btn-carousel-next" onclick="scrollHomestayCarousel(1)" class="w-10 h-10 rounded-full bg-[#13391b] hover:bg-[#0e2c14] text-white flex items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer hover:shadow-md" aria-label="Geser Kanan">
+          <button type="button" id="btn-carousel-next" onclick="scrollHomestayCarousel(1)" class="w-10 h-10 rounded-full bg-[#13391b] hover:bg-[#0e2c14] text-white flex items-center justify-center shadow-soft transition-all active:scale-95 cursor-pointer hover:shadow-md" aria-label="Geser Kanan">
             <span class="material-symbols-outlined text-xl">arrow_forward</span>
           </button>
         </div>
@@ -317,7 +321,7 @@
             $hRating = $homestay->ulasan_avg_rating ? number_format((float) $homestay->ulasan_avg_rating, 1, ',', '.') : '4.9';
             $hReviews = $homestay->ulasan_count ?: (80 + ($homestay->id_homestay * 13) % 50);
           @endphp
-          <article data-category="gunung" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+          <article data-category="gunung" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
             <div>
               <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
                 <img src="{{ $hPhoto }}" alt="{{ $homestay->nama_homestay }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
@@ -362,8 +366,9 @@
                 <span class="text-base font-extrabold text-[#13391b]">{{ rupiah($hPrice) }}</span>
                 <span class="text-xs text-stone-500">/ malam</span>
               </div>
-              <a href="{{ route('homestay.show', $homestay) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-                Lihat Kamar
+              <a href="{{ route('homestay.show', $homestay) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+                <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+                <span>Lihat Kamar</span>
               </a>
             </div>
           </article>
@@ -371,7 +376,7 @@
       @endif
 
       <!-- Card 1: Baturraden Banyumas (Gunung) -->
-      <article data-category="gunung" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="gunung" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=800&q=80" alt="Homestay Rumah Kayu Asri" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -418,14 +423,15 @@
             <span class="text-base font-extrabold text-[#13391b]">Rp 250.000</span>
             <span class="text-xs text-stone-500">/ malam</span>
           </div>
-          <a href="{{ route('homestay.index', ['q' => 'Banyumas']) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-            Lihat Kamar
+          <a href="{{ route('homestay.index', ['q' => 'Banyumas']) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+            <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+            <span>Lihat Kamar</span>
           </a>
         </div>
       </article>
 
       <!-- Card 2: Serayu Banyumas (Kebun) -->
-      <article data-category="kebun" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="kebun" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80" alt="Joglo Lembah Serayu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -469,14 +475,15 @@
             <span class="text-base font-extrabold text-[#13391b]">Rp 310.000</span>
             <span class="text-xs text-stone-500">/ malam</span>
           </div>
-          <a href="{{ route('homestay.index', ['q' => 'Banyumas']) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-            Lihat Kamar
+          <a href="{{ route('homestay.index', ['q' => 'Banyumas']) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+            <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+            <span>Lihat Kamar</span>
           </a>
         </div>
       </article>
 
       <!-- Card 3: Penglipuran Bali (Adat) -->
-      <article data-category="adat" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="adat" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80" alt="Omah Jati Penglipuran" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -520,14 +527,15 @@
             <span class="text-base font-extrabold text-[#13391b]">Rp 325.000</span>
             <span class="text-xs text-stone-500">/ malam</span>
           </div>
-          <a href="{{ route('homestay.index', ['q' => 'Bali']) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-            Lihat Kamar
+          <a href="{{ route('homestay.index', ['q' => 'Bali']) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+            <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+            <span>Lihat Kamar</span>
           </a>
         </div>
       </article>
 
       <!-- Card 4: Jatiluwih Bali (Sawah) -->
-      <article data-category="sawah" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="sawah" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Pondok Bambu Terasering" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -571,14 +579,15 @@
             <span class="text-base font-extrabold text-[#13391b]">Rp 295.000</span>
             <span class="text-xs text-stone-500">/ malam</span>
           </div>
-          <a href="{{ route('homestay.index', ['q' => 'Bali']) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-            Lihat Kamar
+          <a href="{{ route('homestay.index', ['q' => 'Bali']) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+            <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+            <span>Lihat Kamar</span>
           </a>
         </div>
       </article>
 
       <!-- Card 5: Nglanggeran Yogyakarta (Sawah) -->
-      <article data-category="sawah" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="sawah" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Limasan Gunung Purba" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -622,14 +631,15 @@
             <span class="text-base font-extrabold text-[#13391b]">Rp 270.000</span>
             <span class="text-xs text-stone-500">/ malam</span>
           </div>
-          <a href="{{ route('homestay.index', ['q' => 'Yogyakarta']) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-            Lihat Kamar
+          <a href="{{ route('homestay.index', ['q' => 'Yogyakarta']) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+            <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+            <span>Lihat Kamar</span>
           </a>
         </div>
       </article>
 
       <!-- Card 6: Pentingsari Sleman (Sawah) -->
-      <article data-category="sawah" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="sawah" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Pondok Warga Kali Kuning" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -673,14 +683,15 @@
             <span class="text-base font-extrabold text-[#13391b]">Rp 230.000</span>
             <span class="text-xs text-stone-500">/ malam</span>
           </div>
-          <a href="{{ route('homestay.index', ['q' => 'Yogyakarta']) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-            Lihat Kamar
+          <a href="{{ route('homestay.index', ['q' => 'Yogyakarta']) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+            <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+            <span>Lihat Kamar</span>
           </a>
         </div>
       </article>
 
       <!-- Card 7: Dieng Kulon (Gunung) -->
-      <article data-category="gunung" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="gunung" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Omah Embun Dieng Plateau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -724,14 +735,15 @@
             <span class="text-base font-extrabold text-[#13391b]">Rp 280.000</span>
             <span class="text-xs text-stone-500">/ malam</span>
           </div>
-          <a href="{{ route('homestay.index', ['q' => 'Dieng']) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-            Lihat Kamar
+          <a href="{{ route('homestay.index', ['q' => 'Dieng']) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+            <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+            <span>Lihat Kamar</span>
           </a>
         </div>
       </article>
 
       <!-- Card 8: Sade Lombok (Adat) -->
-      <article data-category="adat" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="adat" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=800&q=80" alt="Bale Sasak Warisan Sade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -775,14 +787,15 @@
             <span class="text-base font-extrabold text-[#13391b]">Rp 265.000</span>
             <span class="text-xs text-stone-500">/ malam</span>
           </div>
-          <a href="{{ route('homestay.index', ['q' => 'Lombok']) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-            Lihat Kamar
+          <a href="{{ route('homestay.index', ['q' => 'Lombok']) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+            <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+            <span>Lihat Kamar</span>
           </a>
         </div>
       </article>
 
       <!-- Card 9: Sembalun Rinjani (Gunung) -->
-      <article data-category="gunung" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="gunung" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80" alt="Kubu Lembah Rinjani" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -826,14 +839,15 @@
             <span class="text-base font-extrabold text-[#13391b]">Rp 340.000</span>
             <span class="text-xs text-stone-500">/ malam</span>
           </div>
-          <a href="{{ route('homestay.index', ['q' => 'Lombok']) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-            Lihat Kamar
+          <a href="{{ route('homestay.index', ['q' => 'Lombok']) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+            <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+            <span>Lihat Kamar</span>
           </a>
         </div>
       </article>
 
       <!-- Card 10: Cisande Sukabumi (Kebun) -->
-      <article data-category="kebun" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="kebun" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80" alt="Saung Bambu Lembah Cisande" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -877,14 +891,15 @@
             <span class="text-base font-extrabold text-[#13391b]">Rp 245.000</span>
             <span class="text-xs text-stone-500">/ malam</span>
           </div>
-          <a href="{{ route('homestay.index', ['q' => 'Sukabumi']) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-            Lihat Kamar
+          <a href="{{ route('homestay.index', ['q' => 'Sukabumi']) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+            <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+            <span>Lihat Kamar</span>
           </a>
         </div>
       </article>
 
       <!-- Card 11: Pangalengan Bandung (Kebun) -->
-      <article data-category="kebun" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="kebun" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80" alt="Pondok Teh Malabar Asri" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -928,14 +943,15 @@
             <span class="text-base font-extrabold text-[#13391b]">Rp 350.000</span>
             <span class="text-xs text-stone-500">/ malam</span>
           </div>
-          <a href="{{ route('homestay.index', ['q' => 'Bandung']) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-            Lihat Kamar
+          <a href="{{ route('homestay.index', ['q' => 'Bandung']) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+            <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+            <span>Lihat Kamar</span>
           </a>
         </div>
       </article>
 
       <!-- Card 12: Nagari Pariangan Minang (Adat) -->
-      <article data-category="adat" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="adat" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Rumah Gadang Tuo Pariangan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -979,8 +995,9 @@
             <span class="text-base font-extrabold text-[#13391b]">Rp 310.000</span>
             <span class="text-xs text-stone-500">/ malam</span>
           </div>
-          <a href="{{ route('homestay.index', ['q' => 'Sumatera']) }}" class="bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors active:scale-95">
-            Lihat Kamar
+          <a href="{{ route('homestay.index', ['q' => 'Sumatera']) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors active:scale-95 shadow-2xs">
+            <span class="material-symbols-outlined text-sm text-orange-300">visibility</span>
+            <span>Lihat Kamar</span>
           </a>
         </div>
       </article>
@@ -1079,130 +1096,164 @@
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-stone-900 tracking-tight">Paket Wisata &amp; Kearifan Lokal</h2>
         <p class="text-stone-500 text-sm mt-1">Lengkapi pengalaman menginapmu dengan aktivitas otentik yang dipandu langsung oleh warga lokal.</p>
       </div>
-      <a href="{{ route('homestay.index') }}" class="mt-4 sm:mt-0 text-sm font-semibold text-[#13391b] hover:text-[#ea580c] transition-colors flex items-center gap-1">
+      <a href="{{ route('paket.index') }}" class="mt-4 sm:mt-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white shadow-soft text-xs font-bold text-[#13391b] hover:text-[#ea580c] transition-colors">
         <span>Lihat Semua Aktivitas</span>
         <span class="material-symbols-outlined text-base">arrow_forward</span>
       </a>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      
-      <!-- Paket 1: Sembalun -->
-      <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-lg transition-all group flex flex-col justify-between">
-        <div>
-          <div class="relative aspect-[16/11] overflow-hidden bg-stone-100">
-            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Tracking Bukit Selong" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
-            <span class="absolute top-3 left-3 bg-white text-stone-900 text-xs font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
-              <span class="material-symbols-outlined text-[13px]">schedule</span>
-              <span>2.5 Jam</span>
-            </span>
-          </div>
-          <div class="p-5">
-            <span class="text-[11px] font-bold text-[#ea580c] uppercase tracking-wider">Sembalun, Lombok</span>
-            <h3 class="text-base font-bold text-stone-900 mt-1 group-hover:text-[#1b4d24] transition-colors">Tracking Bukit Selong &amp; Petik Strawberry</h3>
-            <p class="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed">
-              Menyaksikan sunrise kaldera Rinjani dari gardu pandang Bukit Selong dan memetik strawberry segar di kebun warga.
-            </p>
-          </div>
-        </div>
-        <div class="px-5 py-3.5 border-t border-stone-100 flex items-center justify-between bg-stone-50/50">
+      @if (isset($paketWisata) && $paketWisata->isNotEmpty())
+        @foreach ($paketWisata as $package)
+          <article class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+            <div>
+              <a href="{{ route('paket.show', $package) }}" class="block relative aspect-[16/11] overflow-hidden bg-stone-100">
+                <img src="{{ $package->coverPhoto() }}" alt="{{ $package->nama_paket }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+                <span class="absolute top-3 left-3 bg-white/95 text-stone-900 text-xs font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px] text-[#ea580c]">schedule</span>
+                  <span>{{ $package->durasi }}</span>
+                </span>
+              </a>
+              <div class="p-5">
+                <span class="text-[11px] font-bold text-[#ea580c] uppercase tracking-wider truncate block">{{ $package->homestay->nama_homestay ?? 'Desa Wisata Mitra' }}</span>
+                <h3 class="text-base font-extrabold text-stone-900 mt-1 group-hover:text-[#13391b] transition-colors">
+                  <a href="{{ route('paket.show', $package) }}">{{ $package->nama_paket }}</a>
+                </h3>
+                <p class="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed">
+                  {{ $package->deskripsi }}
+                </p>
+              </div>
+            </div>
+            <div class="px-5 py-4 flex items-center justify-between gap-2 bg-[#faf9f5]">
+              <div>
+                <span class="text-sm font-extrabold text-[#13391b]">{{ rupiah($package->harga) }}</span>
+                <span class="text-[11px] text-stone-500">/ orang</span>
+              </div>
+              <a href="{{ route('paket.show', $package) }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-3.5 py-2 rounded-full transition-colors shadow-2xs">
+                <span class="material-symbols-outlined text-sm text-orange-300">shopping_bag</span>
+                <span>Pesan Paket</span>
+              </a>
+            </div>
+          </article>
+        @endforeach
+      @else
+        <!-- Curated fallback ketika data paket belum ada -->
+        <article class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all group flex flex-col justify-between">
           <div>
-            <span class="text-sm font-extrabold text-[#13391b]">Rp 75.000</span>
-            <span class="text-[11px] text-stone-500">/ orang</span>
+            <div class="relative aspect-[16/11] overflow-hidden bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Tracking Bukit Selong" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+              <span class="absolute top-3 left-3 bg-white/95 text-stone-900 text-xs font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px] text-[#ea580c]">schedule</span>
+                <span>2.5 Jam</span>
+              </span>
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold text-[#ea580c] uppercase tracking-wider">Sembalun, Lombok</span>
+              <h3 class="text-base font-extrabold text-stone-900 mt-1 group-hover:text-[#13391b] transition-colors">Tracking Bukit Selong &amp; Petik Strawberry</h3>
+              <p class="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed">
+                Menyaksikan sunrise kaldera Rinjani dari gardu pandang Bukit Selong dan memetik strawberry segar di kebun warga.
+              </p>
+            </div>
           </div>
-          <a href="{{ route('homestay.index') }}" class="bg-stone-900 hover:bg-[#13391b] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors">
-            Pesan Paket
-          </a>
-        </div>
-      </div>
+          <div class="px-5 py-4 flex items-center justify-between bg-[#faf9f5]">
+            <div>
+              <span class="text-sm font-extrabold text-[#13391b]">Rp 75.000</span>
+              <span class="text-[11px] text-stone-500">/ orang</span>
+            </div>
+            <a href="{{ route('paket.index') }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-3.5 py-2 rounded-full transition-colors">
+              <span class="material-symbols-outlined text-sm text-orange-300">shopping_bag</span>
+              <span>Pesan Paket</span>
+            </a>
+          </div>
+        </article>
 
-      <!-- Paket 2: Baturraden -->
-      <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-lg transition-all group flex flex-col justify-between">
-        <div>
-          <div class="relative aspect-[16/11] overflow-hidden bg-stone-100">
-            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80" alt="Susur Curug Baturraden" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
-            <span class="absolute top-3 left-3 bg-white text-stone-900 text-xs font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
-              <span class="material-symbols-outlined text-[13px]">schedule</span>
-              <span>3 Jam</span>
-            </span>
-          </div>
-          <div class="p-5">
-            <span class="text-[11px] font-bold text-[#ea580c] uppercase tracking-wider">Baturraden, Banyumas</span>
-            <h3 class="text-base font-bold text-stone-900 mt-1 group-hover:text-[#1b4d24] transition-colors">Susur Curug &amp; Hutan Pinus Limpakuwus</h3>
-            <p class="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed">
-              Jelajah air terjun alami tersembunyi dengan pemandu Pokdarwis, dilanjutkan santap kelapa muda di keteduhan hutan pinus.
-            </p>
-          </div>
-        </div>
-        <div class="px-5 py-3.5 border-t border-stone-100 flex items-center justify-between bg-stone-50/50">
+        <article class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all group flex flex-col justify-between">
           <div>
-            <span class="text-sm font-extrabold text-[#13391b]">Rp 60.000</span>
-            <span class="text-[11px] text-stone-500">/ orang</span>
+            <div class="relative aspect-[16/11] overflow-hidden bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80" alt="Susur Curug Baturraden" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+              <span class="absolute top-3 left-3 bg-white/95 text-stone-900 text-xs font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px] text-[#ea580c]">schedule</span>
+                <span>3 Jam</span>
+              </span>
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold text-[#ea580c] uppercase tracking-wider">Baturraden, Banyumas</span>
+              <h3 class="text-base font-extrabold text-stone-900 mt-1 group-hover:text-[#13391b] transition-colors">Susur Curug &amp; Hutan Pinus Limpakuwus</h3>
+              <p class="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed">
+                Jelajah air terjun alami tersembunyi dengan pemandu Pokdarwis, dilanjutkan santap kelapa muda di keteduhan hutan pinus.
+              </p>
+            </div>
           </div>
-          <a href="{{ route('homestay.index') }}" class="bg-stone-900 hover:bg-[#13391b] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors">
-            Pesan Paket
-          </a>
-        </div>
-      </div>
+          <div class="px-5 py-4 flex items-center justify-between bg-[#faf9f5]">
+            <div>
+              <span class="text-sm font-extrabold text-[#13391b]">Rp 60.000</span>
+              <span class="text-[11px] text-stone-500">/ orang</span>
+            </div>
+            <a href="{{ route('paket.index') }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-3.5 py-2 rounded-full transition-colors">
+              <span class="material-symbols-outlined text-sm text-orange-300">shopping_bag</span>
+              <span>Pesan Paket</span>
+            </a>
+          </div>
+        </article>
 
-      <!-- Paket 3: Sade Lombok -->
-      <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-lg transition-all group flex flex-col justify-between">
-        <div>
-          <div class="relative aspect-[16/11] overflow-hidden bg-stone-100">
-            <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80" alt="Workshop Tenun Sade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
-            <span class="absolute top-3 left-3 bg-white text-stone-900 text-xs font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
-              <span class="material-symbols-outlined text-[13px]">schedule</span>
-              <span>2 Jam</span>
-            </span>
-          </div>
-          <div class="p-5">
-            <span class="text-[11px] font-bold text-[#ea580c] uppercase tracking-wider">Desa Sade, Lombok</span>
-            <h3 class="text-base font-bold text-stone-900 mt-1 group-hover:text-[#1b4d24] transition-colors">Workshop Tenun Songket &amp; Tur Adat Sasak</h3>
-            <p class="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed">
-              Belajar menenun motif tradisional bersama ibu-ibu perajin Sade dan mendengarkan sejarah arsitektur bale tani.
-            </p>
-          </div>
-        </div>
-        <div class="px-5 py-3.5 border-t border-stone-100 flex items-center justify-between bg-stone-50/50">
+        <article class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all group flex flex-col justify-between">
           <div>
-            <span class="text-sm font-extrabold text-[#13391b]">Rp 50.000</span>
-            <span class="text-[11px] text-stone-500">/ orang</span>
+            <div class="relative aspect-[16/11] overflow-hidden bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=800&q=80" alt="Workshop Tenun Sade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+              <span class="absolute top-3 left-3 bg-white/95 text-stone-900 text-xs font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px] text-[#ea580c]">schedule</span>
+                <span>2 Jam</span>
+              </span>
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold text-[#ea580c] uppercase tracking-wider">Desa Sade, Lombok</span>
+              <h3 class="text-base font-extrabold text-stone-900 mt-1 group-hover:text-[#13391b] transition-colors">Workshop Tenun Songket &amp; Tur Adat Sasak</h3>
+              <p class="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed">
+                Belajar menenun motif tradisional bersama ibu-ibu perajin Sade dan mendengarkan sejarah arsitektur bale tani.
+              </p>
+            </div>
           </div>
-          <a href="{{ route('homestay.index') }}" class="bg-stone-900 hover:bg-[#13391b] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors">
-            Pesan Paket
-          </a>
-        </div>
-      </div>
+          <div class="px-5 py-4 flex items-center justify-between bg-[#faf9f5]">
+            <div>
+              <span class="text-sm font-extrabold text-[#13391b]">Rp 50.000</span>
+              <span class="text-[11px] text-stone-500">/ orang</span>
+            </div>
+            <a href="{{ route('paket.index') }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-3.5 py-2 rounded-full transition-colors">
+              <span class="material-symbols-outlined text-sm text-orange-300">shopping_bag</span>
+              <span>Pesan Paket</span>
+            </a>
+          </div>
+        </article>
 
-      <!-- Paket 4: Penglipuran Bali -->
-      <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-lg transition-all group flex flex-col justify-between">
-        <div>
-          <div class="relative aspect-[16/11] overflow-hidden bg-stone-100">
-            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Jelajah Subak Bali" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
-            <span class="absolute top-3 left-3 bg-white text-stone-900 text-xs font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
-              <span class="material-symbols-outlined text-[13px]">schedule</span>
-              <span>2.5 Jam</span>
-            </span>
-          </div>
-          <div class="p-5">
-            <span class="text-[11px] font-bold text-[#ea580c] uppercase tracking-wider">Penglipuran, Bali</span>
-            <h3 class="text-base font-bold text-stone-900 mt-1 group-hover:text-[#1b4d24] transition-colors">Jelajah Hutan Bambu &amp; Jamu Loloh Cemcem</h3>
-            <p class="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed">
-              Menelusuri jalur sakral hutan bambu seluas 45 hektar dan mencicipi kesegaran minuman herbal khas Penglipuran.
-            </p>
-          </div>
-        </div>
-        <div class="px-5 py-3.5 border-t border-stone-100 flex items-center justify-between bg-stone-50/50">
+        <article class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all group flex flex-col justify-between">
           <div>
-            <span class="text-sm font-extrabold text-[#13391b]">Rp 65.000</span>
-            <span class="text-[11px] text-stone-500">/ orang</span>
+            <div class="relative aspect-[16/11] overflow-hidden bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Jelajah Subak Bali" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+              <span class="absolute top-3 left-3 bg-white/95 text-stone-900 text-xs font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px] text-[#ea580c]">schedule</span>
+                <span>2.5 Jam</span>
+              </span>
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold text-[#ea580c] uppercase tracking-wider">Penglipuran, Bali</span>
+              <h3 class="text-base font-extrabold text-stone-900 mt-1 group-hover:text-[#13391b] transition-colors">Jelajah Hutan Bambu &amp; Jamu Loloh Cemcem</h3>
+              <p class="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed">
+                Menelusuri jalur sakral hutan bambu seluas 45 hektar dan mencicipi kesegaran minuman herbal khas Penglipuran.
+              </p>
+            </div>
           </div>
-          <a href="{{ route('homestay.index') }}" class="bg-stone-900 hover:bg-[#13391b] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors">
-            Pesan Paket
-          </a>
-        </div>
-      </div>
-
+          <div class="px-5 py-4 flex items-center justify-between bg-[#faf9f5]">
+            <div>
+              <span class="text-sm font-extrabold text-[#13391b]">Rp 65.000</span>
+              <span class="text-[11px] text-stone-500">/ orang</span>
+            </div>
+            <a href="{{ route('paket.index') }}" class="inline-flex items-center gap-1.5 bg-[#13391b] hover:bg-[#0e2c14] text-white text-xs font-bold px-3.5 py-2 rounded-full transition-colors">
+              <span class="material-symbols-outlined text-sm text-orange-300">shopping_bag</span>
+              <span>Pesan Paket</span>
+            </a>
+          </div>
+        </article>
+      @endif
     </div>
 
     </div>
