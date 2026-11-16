@@ -3,59 +3,59 @@
 @section('title', 'Daftar Akun Baru')
 
 @section('content')
-    <section class="relative overflow-hidden py-10 sm:py-16">
+    <section class="relative overflow-hidden py-4 sm:py-12">
         <div class="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-emerald-200/40 blur-3xl" aria-hidden="true"></div>
         <div class="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-3xl" aria-hidden="true"></div>
 
-        <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="grid overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xl lg:grid-cols-[1.1fr_0.9fr]">
+        <div class="relative mx-auto max-w-6xl px-3 sm:px-6 lg:px-8">
+            <div class="grid overflow-hidden rounded-2xl sm:rounded-3xl bg-white shadow-soft lg:grid-cols-[1.1fr_0.9fr]">
                 <!-- Sisi Kiri: Form Registrasi Lengkap -->
-                <div class="p-6 sm:p-10 lg:p-12">
-                    <div class="mb-6">
+                <div class="p-5 sm:p-10 lg:p-12">
+                    <div class="hidden lg:block mb-6">
                         <x-logo />
                     </div>
 
-                    <p class="text-xs font-bold uppercase tracking-wider text-[#ea580c]">Mulai Perjalanan Anda</p>
-                    <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">Buat Akun HomeStay Go</h1>
-                    <p class="mt-2 text-sm leading-relaxed text-stone-500">
+                    <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#ea580c]">Mulai Perjalanan Anda</p>
+                    <h1 class="mt-1 text-xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">Buat Akun HomeStay Go</h1>
+                    <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-stone-500">
                         Pilih peran akun Anda untuk memulai. Verifikasi keamanan akun menggunakan kode OTP yang dikirim langsung ke Gmail Anda.
                     </p>
 
-                    <form method="POST" action="{{ route('register') }}" class="mt-7 space-y-5" x-data="{ role: '{{ old('role', 'wisatawan') }}' }">
+                    <form method="POST" action="{{ route('register') }}" class="mt-5 sm:mt-7 space-y-4 sm:space-y-5" x-data="{ role: '{{ old('role', 'wisatawan') }}' }">
                         @csrf
 
                         <!-- Pilihan Peran Akun (Wisatawan vs Pemilik) -->
                         <fieldset>
                             <legend class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Pilih Peran Akun</legend>
-                            <div class="grid gap-3 sm:grid-cols-2">
+                            <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                                 <label
-                                    class="relative cursor-pointer rounded-2xl border-2 p-3.5 transition-all"
+                                    class="relative cursor-pointer rounded-2xl border-2 p-3 sm:p-3.5 transition-all"
                                     :class="role === 'wisatawan' ? 'border-[#13391b] bg-emerald-50/60 shadow-xs' : 'border-stone-200 bg-white hover:border-stone-300'"
                                 >
                                     <input type="radio" name="role" value="wisatawan" x-model="role" class="sr-only">
-                                    <span class="flex items-center gap-3">
-                                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-[#13391b]">
-                                            <span class="material-symbols-outlined text-lg">luggage</span>
+                                    <span class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                                        <span class="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-[#13391b]">
+                                            <span class="material-symbols-outlined text-base sm:text-lg">luggage</span>
                                         </span>
                                         <span>
                                             <span class="block text-xs font-bold text-stone-900">Wisatawan</span>
-                                            <span class="block text-[11px] text-stone-500 leading-tight">Cari & reservasi homestay desa</span>
+                                            <span class="block text-[10px] sm:text-[11px] text-stone-500 leading-tight">Cari &amp; reservasi homestay</span>
                                         </span>
                                     </span>
                                 </label>
 
                                 <label
-                                    class="relative cursor-pointer rounded-2xl border-2 p-3.5 transition-all"
+                                    class="relative cursor-pointer rounded-2xl border-2 p-3 sm:p-3.5 transition-all"
                                     :class="role === 'pemilik' ? 'border-[#13391b] bg-emerald-50/60 shadow-xs' : 'border-stone-200 bg-white hover:border-stone-300'"
                                 >
                                     <input type="radio" name="role" value="pemilik" x-model="role" class="sr-only">
-                                    <span class="flex items-center gap-3">
-                                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-[#ea580c]">
-                                            <span class="material-symbols-outlined text-lg">cabin</span>
+                                    <span class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                                        <span class="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-[#ea580c]">
+                                            <span class="material-symbols-outlined text-base sm:text-lg">cabin</span>
                                         </span>
                                         <span>
                                             <span class="block text-xs font-bold text-stone-900">Pemilik Homestay</span>
-                                            <span class="block text-[11px] text-stone-500 leading-tight">Kelola kamar & paket wisata</span>
+                                            <span class="block text-[10px] sm:text-[11px] text-stone-500 leading-tight">Kelola kamar &amp; paket</span>
                                         </span>
                                     </span>
                                 </label>

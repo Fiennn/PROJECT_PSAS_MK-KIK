@@ -51,7 +51,8 @@
     @if ($bookings->isEmpty())
         <p class="rounded-2xl border border-stone-200 p-8 text-center text-xs text-stone-500 bg-stone-50">Tidak ada reservasi pada periode ini.</p>
     @else
-        <table class="w-full border-collapse text-left text-xs">
+        <div class="overflow-x-auto">
+        <table class="w-full min-w-[640px] border-collapse text-left text-xs">
             <thead>
                 <tr class="border-b-2 border-stone-300 text-[10px] uppercase tracking-wider text-stone-400 font-bold">
                     <th class="py-2.5 pr-3">#ID</th>
@@ -93,5 +94,6 @@
                 </tr>
             </tfoot>
         </table>
+        </div>
     @endif
 @endsection

@@ -96,7 +96,7 @@
     }
 
     .field {
-        @apply block w-full rounded-2xl border border-sand-300 bg-white px-4 py-3 text-sm text-stone-800 shadow-sm placeholder:text-stone-400 focus:border-forest-500 focus:outline-none focus:ring-2 focus:ring-forest-200;
+        @apply block w-full rounded-xl sm:rounded-2xl border border-sand-300 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-stone-800 shadow-sm placeholder:text-stone-400 focus:border-forest-500 focus:outline-none focus:ring-2 focus:ring-forest-200;
     }
 
     .field-error {
@@ -104,7 +104,7 @@
     }
 
     .label {
-        @apply mb-1.5 block text-sm font-semibold text-stone-700;
+        @apply mb-1 sm:mb-1.5 block text-xs sm:text-sm font-semibold text-stone-700;
     }
 
     .hint {

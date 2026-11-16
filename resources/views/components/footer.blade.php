@@ -1,11 +1,11 @@
 <!-- UPGRADED FOOTER RESMI (MODERN DARK THEME SESUAI DESAIN PRODUK) -->
-<footer class="bg-stone-950 text-stone-400 border-t border-stone-800 pt-16 pb-12 text-sm">
+<footer class="bg-stone-950 text-stone-400 border-t border-stone-800 pt-10 pb-8 sm:pt-16 sm:pb-12 text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-stone-800/80">
+        <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-7 sm:gap-10 pb-10 sm:pb-12 border-b border-stone-800/80">
             
             <!-- Brand & Mission Column (Col 1-2) -->
-            <div class="lg:col-span-2">
+            <div class="col-span-2 lg:col-span-2">
                 <a href="{{ route('home') }}" class="inline-block focus:outline-none">
                     <x-logo light="true" />
                 </a>
@@ -75,7 +75,7 @@
             </div>
 
             <!-- Column 5: Layanan & Kontak -->
-            <div>
+            <div class="col-span-2 md:col-span-1">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-white">Bantuan &amp; Kontak</h3>
                 <p class="mt-4 text-xs text-stone-400 leading-relaxed">
                     Pendampingan wisatawan &amp; pengelola homestay setiap hari:

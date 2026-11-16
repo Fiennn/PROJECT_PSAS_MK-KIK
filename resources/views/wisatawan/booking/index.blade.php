@@ -32,52 +32,52 @@
         ];
     @endphp
 
-    <!-- Ringkasan Cepat Status -->
-    <div class="grid gap-4 sm:grid-cols-3">
-        <div class="rounded-3xl bg-white p-5 shadow-soft flex items-center gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-[#ea580c]">
-                <span class="material-symbols-outlined text-2xl">payments</span>
+    <!-- Ringkasan Cepat Status (Selalu 3 Kolom Sejajar di HP agar Tidak Memanjang Vertikal) -->
+    <div class="grid grid-cols-3 gap-2 sm:gap-4">
+        <div class="rounded-2xl sm:rounded-3xl bg-white p-3 sm:p-5 shadow-soft flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift">
+            <div class="flex h-9 w-9 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-orange-50 text-[#ea580c]">
+                <span class="material-symbols-outlined text-lg sm:text-2xl">payments</span>
             </div>
-            <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Menunggu Bayar</p>
-                <p class="mt-0.5 text-2xl font-extrabold text-stone-900">{{ (int) ($counts['menunggu_pembayaran'] ?? 0) }}</p>
-            </div>
-        </div>
-
-        <div class="rounded-3xl bg-white p-5 shadow-soft flex items-center gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-[#13391b]">
-                <span class="material-symbols-outlined text-2xl">qr_code_2</span>
-            </div>
-            <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">E-Tiket Aktif</p>
-                <p class="mt-0.5 text-2xl font-extrabold text-[#13391b]">{{ (int) ($counts['dikonfirmasi'] ?? 0) }}</p>
+            <div class="min-w-0">
+                <p class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-stone-400 truncate">Menunggu Bayar</p>
+                <p class="mt-0.5 text-lg sm:text-2xl font-extrabold text-stone-900">{{ (int) ($counts['menunggu_pembayaran'] ?? 0) }}</p>
             </div>
         </div>
 
-        <div class="rounded-3xl bg-white p-5 shadow-soft flex items-center gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#faf9f5] text-stone-700">
-                <span class="material-symbols-outlined text-2xl text-emerald-700">task_alt</span>
+        <div class="rounded-2xl sm:rounded-3xl bg-white p-3 sm:p-5 shadow-soft flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift">
+            <div class="flex h-9 w-9 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-emerald-50 text-[#13391b]">
+                <span class="material-symbols-outlined text-lg sm:text-2xl">qr_code_2</span>
             </div>
-            <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Perjalanan Selesai</p>
-                <p class="mt-0.5 text-2xl font-extrabold text-stone-900">{{ (int) ($counts['selesai'] ?? 0) }}</p>
+            <div class="min-w-0">
+                <p class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-stone-400 truncate">E-Tiket Aktif</p>
+                <p class="mt-0.5 text-lg sm:text-2xl font-extrabold text-[#13391b]">{{ (int) ($counts['dikonfirmasi'] ?? 0) }}</p>
+            </div>
+        </div>
+
+        <div class="rounded-2xl sm:rounded-3xl bg-white p-3 sm:p-5 shadow-soft flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift">
+            <div class="flex h-9 w-9 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-[#faf9f5] text-stone-700">
+                <span class="material-symbols-outlined text-lg sm:text-2xl text-emerald-700">task_alt</span>
+            </div>
+            <div class="min-w-0">
+                <p class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-stone-400 truncate">Selesai</p>
+                <p class="mt-0.5 text-lg sm:text-2xl font-extrabold text-stone-900">{{ (int) ($counts['selesai'] ?? 0) }}</p>
             </div>
         </div>
     </div>
 
     <!-- Filter Status Pills dengan Ikon & Angka -->
-    <div class="rounded-3xl bg-white p-3 sm:p-4 shadow-soft">
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+    <div class="rounded-2xl sm:rounded-3xl bg-white p-2 sm:p-4 shadow-soft">
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
             @foreach ($statusTabs as $value => $tabInfo)
                 @php $activeTab = (string) $status === (string) $value; @endphp
                 <a
                     href="{{ $value === '' ? route('wisatawan.booking.index') : route('wisatawan.booking.index', ['status' => $value]) }}"
-                    class="focus-ring inline-flex shrink-0 items-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold transition-all duration-200 {{ $activeTab ? 'bg-[#13391b] text-white shadow-xs' : 'bg-[#faf9f5] text-stone-700 hover:bg-emerald-50 hover:text-[#13391b]' }}"
+                    class="focus-ring inline-flex shrink-0 items-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-bold transition-all duration-200 {{ $activeTab ? 'bg-[#13391b] text-white shadow-xs' : 'bg-[#faf9f5] text-stone-700 hover:bg-emerald-50 hover:text-[#13391b]' }}"
                 >
-                    <span class="material-symbols-outlined text-base {{ $activeTab ? 'text-orange-300' : 'text-stone-400' }}">{{ $tabInfo['icon'] }}</span>
+                    <span class="material-symbols-outlined text-sm sm:text-base {{ $activeTab ? 'text-orange-300' : 'text-stone-400' }}">{{ $tabInfo['icon'] }}</span>
                     <span>{{ $tabInfo['label'] }}</span>
                     @if ($tabInfo['count'] > 0)
-                        <span class="inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-extrabold {{ $activeTab ? 'bg-[#ea580c] text-white' : 'bg-white text-stone-600 shadow-2xs' }}">
+                        <span class="inline-flex h-4 sm:h-5 min-w-4 sm:min-w-5 items-center justify-center rounded-full px-1 text-[9px] sm:text-[10px] font-extrabold {{ $activeTab ? 'bg-[#ea580c] text-white' : 'bg-white text-stone-600 shadow-2xs' }}">
                             {{ $tabInfo['count'] }}
                         </span>
                     @endif
@@ -119,9 +119,9 @@
                     $homestay = $booking->kamar->homestay;
                     $statusVal = $booking->status->value;
                 @endphp
-                <article class="group rounded-3xl bg-white p-4 sm:p-5 shadow-soft hover:shadow-lift transition-all duration-300 hover:-translate-y-0.5 flex flex-col lg:flex-row lg:items-center gap-5">
+                <article class="group rounded-2xl sm:rounded-3xl bg-white p-3.5 sm:p-5 shadow-soft hover:shadow-lift transition-all duration-300 hover:-translate-y-0.5 flex flex-col lg:flex-row lg:items-center gap-3.5 sm:gap-5">
                     <!-- Thumbnail Homestay -->
-                    <a href="{{ route('wisatawan.booking.show', $booking) }}" class="relative h-40 w-full lg:h-36 lg:w-52 shrink-0 overflow-hidden rounded-2xl bg-stone-100">
+                    <a href="{{ route('wisatawan.booking.show', $booking) }}" class="relative h-32 w-full sm:h-36 lg:w-52 shrink-0 overflow-hidden rounded-xl sm:rounded-2xl bg-stone-100">
                         <img
                             src="{{ $homestay->coverPhotoUrl() }}"
                             alt="{{ $homestay->nama_homestay }}"

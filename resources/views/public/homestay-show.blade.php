@@ -54,67 +54,67 @@
     @endphp
 
     <!-- Hero Banner Homestay -->
-    <section class="relative min-h-[360px] sm:min-h-[420px] flex items-end bg-stone-900 text-white overflow-hidden">
+    <section class="relative min-h-[260px] sm:min-h-[390px] flex items-end bg-stone-900 text-white overflow-hidden">
         <div class="absolute inset-0 z-0">
             <img src="{{ $photoUrl }}" alt="{{ $homestay->nama_homestay }}" class="h-full w-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/50 to-stone-950/20"></div>
         </div>
 
-        <div class="relative z-10 mx-auto max-w-7xl w-full px-4 py-8 sm:px-6 lg:px-8 sm:py-11">
-            <nav class="flex items-center gap-2 text-xs text-stone-300 font-medium mb-4" aria-label="Breadcrumb">
+        <div class="relative z-10 mx-auto max-w-7xl w-full px-4 py-6 sm:px-6 lg:px-8 sm:py-11">
+            <nav class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-stone-300 font-medium mb-3 sm:mb-4" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}" class="hover:text-emerald-300 transition-colors">Beranda</a>
                 <span class="text-stone-500">/</span>
                 <a href="{{ route('homestay.index') }}" class="hover:text-emerald-300 transition-colors">Homestay</a>
                 <span class="text-stone-500">/</span>
-                <span class="text-white font-bold truncate max-w-xs">{{ $homestay->nama_homestay }}</span>
+                <span class="text-white font-bold truncate max-w-[180px] sm:max-w-xs">{{ $homestay->nama_homestay }}</span>
             </nav>
 
-            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 sm:gap-6">
                 <div class="max-w-3xl">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-stone-900 text-xs font-bold shadow-md">
-                            <span class="material-symbols-outlined text-sm text-[#13391b]">verified</span>
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2.5 sm:mb-3">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white text-stone-900 text-[10px] sm:text-xs font-bold shadow-md">
+                            <span class="material-symbols-outlined text-xs sm:text-sm text-[#13391b]">verified</span>
                             <span>Terverifikasi Pokdarwis</span>
                         </span>
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-semibold">
-                            <span class="material-symbols-outlined text-sm text-amber-300">eco</span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-[10px] sm:text-xs font-semibold">
+                            <span class="material-symbols-outlined text-xs sm:text-sm text-amber-300">eco</span>
                             <span>Desa Wisata Binaan</span>
                         </span>
                         @if ($reviewCount > 0)
-                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-bold">
-                                <span class="material-symbols-outlined text-amber-400 text-sm">star</span>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-[10px] sm:text-xs font-bold">
+                                <span class="material-symbols-outlined text-amber-400 text-xs sm:text-sm">star</span>
                                 <span>{{ number_format($averageRating, 1, ',', '.') }}</span>
-                                <span class="text-stone-300 font-normal">({{ $reviewCount }} ulasan)</span>
+                                <span class="text-stone-300 font-normal">({{ $reviewCount }})</span>
                             </span>
                         @else
-                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-stone-200 text-xs font-semibold">
-                                <span class="material-symbols-outlined text-amber-400 text-sm">star</span>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/15 backdrop-blur-md text-stone-200 text-[10px] sm:text-xs font-semibold">
+                                <span class="material-symbols-outlined text-amber-400 text-xs sm:text-sm">star</span>
                                 <span>4.9 (Mitra Pilihan)</span>
                             </span>
                         @endif
                     </div>
 
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                    <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
                         {{ $homestay->nama_homestay }}
                     </h1>
 
-                    <p class="mt-2.5 flex items-center gap-1.5 text-sm sm:text-base text-stone-200">
-                        <span class="material-symbols-outlined text-emerald-400 text-lg shrink-0">location_on</span>
+                    <p class="mt-2 flex items-center gap-1.5 text-xs sm:text-base text-stone-200">
+                        <span class="material-symbols-outlined text-emerald-400 text-base sm:text-lg shrink-0">location_on</span>
                         <span>{{ $homestay->alamat }}</span>
                     </p>
                 </div>
 
                 <!-- Hero Quick Action Bar -->
-                <div class="flex flex-wrap items-center gap-3 lg:justify-end shrink-0">
+                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 lg:justify-end shrink-0">
                     @if ($minHarga)
-                        <div class="rounded-2xl bg-white/15 backdrop-blur-md px-4 py-2.5 text-white">
-                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-stone-200">Mulai Dari</span>
-                            <span class="text-lg font-extrabold text-white">{{ rupiah($minHarga) }}</span>
-                            <span class="text-xs text-stone-200">/malam</span>
+                        <div class="rounded-2xl bg-white/15 backdrop-blur-md px-3.5 py-2 sm:px-4 sm:py-2.5 text-white">
+                            <span class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-stone-200">Mulai Dari</span>
+                            <span class="text-base sm:text-lg font-extrabold text-white">{{ rupiah($minHarga) }}</span>
+                            <span class="text-[11px] sm:text-xs text-stone-200">/malam</span>
                         </div>
                     @endif
                     <a href="#pilihan-kamar"
-                       class="inline-flex items-center gap-2 rounded-full bg-[#ea580c] hover:bg-[#c2410c] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-lg transition">
+                       class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#ea580c] hover:bg-[#c2410c] px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold text-white shadow-lg transition">
                         <span class="material-symbols-outlined text-base">bed</span>
                         <span>Pilih Kamar</span>
                     </a>
@@ -124,14 +124,14 @@
     </section>
 
     <!-- Main Content -->
-    <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-        <div class="grid gap-7 lg:grid-cols-[1.4fr_0.6fr] lg:items-start">
+    <section class="mx-auto max-w-7xl px-3 py-6 sm:px-6 lg:px-8 sm:py-10">
+        <div class="grid gap-5 sm:gap-7 lg:grid-cols-[1.4fr_0.6fr] lg:items-start">
 
             <!-- Left Column -->
-            <div class="space-y-6">
+            <div class="space-y-5 sm:space-y-6">
 
                 <!-- Tentang Homestay + Ringkasan Cepat -->
-                <div class="rounded-3xl bg-white p-6 sm:p-8 shadow-soft">
+                <div class="rounded-2xl sm:rounded-3xl bg-white p-5 sm:p-8 shadow-soft">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                         <div>
                             <span class="inline-block rounded-full bg-orange-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">

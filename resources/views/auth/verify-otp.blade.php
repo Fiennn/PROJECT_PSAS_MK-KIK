@@ -3,16 +3,16 @@
 @section('title', 'Verifikasi Kode OTP Email')
 
 @section('content')
-    <section class="relative overflow-hidden py-10 sm:py-16">
+    <section class="relative overflow-hidden py-4 sm:py-12">
         <div class="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-emerald-200/40 blur-3xl" aria-hidden="true"></div>
         <div class="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-3xl" aria-hidden="true"></div>
 
-        <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="grid overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xl lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="relative mx-auto max-w-6xl px-3 sm:px-6 lg:px-8">
+            <div class="grid overflow-hidden rounded-2xl sm:rounded-3xl bg-white shadow-soft lg:grid-cols-[1.05fr_0.95fr]">
                 <!-- Sisi Kiri: Form Verifikasi OTP -->
-                <div class="p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
+                <div class="p-5 sm:p-10 lg:p-12 flex flex-col justify-between">
                     <div>
-                        <div class="mb-6">
+                        <div class="hidden lg:block mb-6">
                             <x-logo />
                         </div>
 

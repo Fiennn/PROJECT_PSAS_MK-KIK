@@ -34,16 +34,16 @@
 @endpush
 
 @section('content')
-<div class="py-8 bg-stone-100 min-h-screen print:bg-white print:py-0">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="py-4 sm:py-8 bg-stone-100 min-h-screen print:bg-white print:py-0">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8">
         {{-- Navigation Action Bar (Hidden in Print) --}}
-        <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="no-print mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
             <a href="{{ route('wisatawan.booking.show', $booking) }}"
-               class="inline-flex items-center gap-2 text-sm font-semibold text-stone-700 hover:text-emerald-900 transition">
+               class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-stone-700 hover:text-emerald-900 transition">
                 <span class="material-symbols-outlined text-lg">arrow_back</span>
                 Kembali ke Detail Pesanan
             </a>
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 @if ($booking->kamar?->homestay?->arShelter?->is_aktif)
                     <a href="{{ route('radar.index', ['target' => $booking->kamar->homestay->arShelter->id_shelter]) }}"
                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13391b] text-white text-sm font-semibold hover:bg-[#0e2c14] transition shadow-sm">

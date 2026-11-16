@@ -4,8 +4,8 @@
 @section('meta_description', 'HomeStay Go — Reservasi homestay resmi desa wisata binaan Pokdarwis Nusantara. Bebas double booking, pembayaran aman, 100% mendukung ekonomi warga lokal.')
 
 @section('content')
-  <!-- HERO SECTION (FULL SCREEN LAPTOP VIEWPORT DENGAN BACKGROUND SLIDESHOW SINEMATIK) -->
-  <section class="relative h-[calc(100vh-80px)] min-h-[580px] max-h-[900px] flex items-center justify-center bg-stone-950 overflow-hidden">
+  <!-- HERO SECTION (RESPONSIF MOBILE + FULL SCREEN LAPTOP VIEWPORT) -->
+  <section class="relative min-h-[calc(100svh-56px)] lg:h-[calc(100vh-80px)] lg:min-h-[600px] lg:max-h-[900px] py-8 sm:py-12 lg:py-0 flex items-center justify-center bg-stone-950 overflow-hidden">
     
     <!-- Background Slideshow (Clean Crossfade) -->
     <div class="absolute inset-0 z-0">
@@ -19,29 +19,29 @@
     <div class="absolute inset-0 z-10 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-stone-950/60 pointer-events-none"></div>
 
     <!-- Center Content -->
-    <div class="relative z-20 max-w-5xl mx-auto px-6 text-center flex flex-col items-center">
+    <div class="relative z-20 max-w-5xl w-full mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
       
       <!-- Badge Platform Resmi -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-stone-900 text-xs font-bold shadow-lg mb-6">
-        <span class="w-2 h-2 rounded-full bg-[#1b4d24]"></span>
+      <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white text-stone-900 text-[10px] sm:text-xs font-bold shadow-lg mb-4 sm:mb-6">
+        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#1b4d24]"></span>
         <span>Platform Resmi Desa Wisata • Binaan Pokdarwis Nusantara</span>
       </div>
 
       <!-- Headline Sesuai Desain Asli -->
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] max-w-4xl drop-shadow-md">
+      <h1 class="text-[1.75rem] sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] max-w-4xl drop-shadow-md">
         Temukan Kedamaian di <br/>
         <span class="text-emerald-400">Desa</span> <span class="text-white">Wisata</span> <span class="text-orange-500">Indonesia</span>
       </h1>
 
       <!-- Deskripsi Natural Sesuai Referensi, Bebas Layout Shift -->
-      <p class="mt-4 text-base sm:text-lg text-stone-200 font-normal leading-relaxed max-w-[760px] mx-auto drop-shadow">
+      <p class="mt-3 sm:mt-4 text-xs sm:text-lg text-stone-200 font-normal leading-relaxed max-w-[760px] mx-auto drop-shadow">
         Reservasi homestay langsung dari warga lokal. Sistem kalender otomatis bebas <br class="hidden sm:inline" />
-        <span class="inline-flex items-center justify-center align-middle mx-1.5 px-3.5 rounded-lg bg-white/20 font-bold text-white shadow-sm min-w-[165px] h-9 overflow-hidden"><span id="word-rotator-text" class="inline-flex items-center justify-center leading-none text-center whitespace-nowrap h-full w-full">double booking</span></span>, pembayaran aman, dan 100% mendukung ekonomi desa.
+        <span class="inline-flex items-center justify-center align-middle mx-1 px-2.5 sm:px-3.5 rounded-lg bg-white/20 font-bold text-white shadow-sm min-w-[130px] sm:min-w-[165px] h-7 sm:h-9 overflow-hidden"><span id="word-rotator-text" class="inline-flex items-center justify-center leading-none text-center whitespace-nowrap h-full w-full">double booking</span></span>, pembayaran aman, dan 100% mendukung ekonomi desa.
       </p>
 
       <!-- FLOATING SEARCH BAR DENGAN ICON VECTOR RAPI -->
-      <div class="mt-8 w-full max-w-4xl bg-white rounded-2xl shadow-2xl p-2 sm:p-2.5 text-left border border-stone-200">
-        <form method="GET" action="{{ route('homestay.index') }}" class="grid grid-cols-1 md:grid-cols-[1.2fr_1fr_1fr_auto] gap-2 items-center">
+      <div class="mt-5 sm:mt-8 w-full max-w-4xl bg-white rounded-2xl shadow-2xl p-2 sm:p-2.5 text-left border border-stone-200">
+        <form method="GET" action="{{ route('homestay.index') }}" class="grid grid-cols-1 md:grid-cols-[1.2fr_1fr_1fr_auto] gap-1.5 sm:gap-2 items-center">
           
           <!-- Destinasi (Dengan Icon location_on) -->
           <div class="px-4 py-2 rounded-xl hover:bg-stone-50 transition-colors">
@@ -72,7 +72,7 @@
             </div>
 
             <!-- Popover Kalender Tanggal Interaktif -->
-            <div id="date-picker-popover" class="hidden absolute top-[calc(100%+12px)] left-0 md:-left-8 bg-white rounded-2xl shadow-2xl border border-stone-200 p-5 z-50 w-[320px] sm:w-[350px] transition-all text-stone-900 cursor-default" onclick="event.stopPropagation()">
+            <div id="date-picker-popover" class="hidden absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 md:left-0 md:translate-x-0 bg-white rounded-2xl shadow-2xl border border-stone-200 p-4 sm:p-5 z-50 w-[min(calc(100vw-2rem),350px)] transition-all text-stone-900 cursor-default" onclick="event.stopPropagation()">
               <div class="flex items-center justify-between pb-3 border-b border-stone-100">
                 <div class="flex items-center gap-2">
                   <span class="material-symbols-outlined text-[#1b4d24] text-lg">event_available</span>
@@ -233,7 +233,7 @@
   </div>
 
   <!-- KATALOG HOMESTAY: 1 BARIS HORIZONTAL SCROLL / CAROUSEL DENGAN KATEGORI & NAVIGASI -->
-  <section id="katalog" class="relative overflow-hidden py-20">
+  <section id="katalog" class="relative overflow-hidden py-12 sm:py-20">
     <!-- Static Parallax Background Image Layer (Desa & Terasering Sawah Asri) -->
     <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
       <div
@@ -246,7 +246,7 @@
     </div>
 
     <!-- Content Container -->
-    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Header & Category Brainstorming Info -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
@@ -321,7 +321,7 @@
             $hRating = $homestay->ulasan_avg_rating ? number_format((float) $homestay->ulasan_avg_rating, 1, ',', '.') : '4.9';
             $hReviews = $homestay->ulasan_count ?: (80 + ($homestay->id_homestay * 13) % 50);
           @endphp
-          <article data-category="gunung" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+          <article data-category="gunung" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
             <div>
               <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
                 <img src="{{ $hPhoto }}" alt="{{ $homestay->nama_homestay }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
@@ -376,7 +376,7 @@
       @endif
 
       <!-- Card 1: Baturraden Banyumas (Gunung) -->
-      <article data-category="gunung" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="gunung" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=800&q=80" alt="Homestay Rumah Kayu Asri" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -431,7 +431,7 @@
       </article>
 
       <!-- Card 2: Serayu Banyumas (Kebun) -->
-      <article data-category="kebun" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="kebun" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80" alt="Joglo Lembah Serayu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -483,7 +483,7 @@
       </article>
 
       <!-- Card 3: Penglipuran Bali (Adat) -->
-      <article data-category="adat" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="adat" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80" alt="Omah Jati Penglipuran" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -535,7 +535,7 @@
       </article>
 
       <!-- Card 4: Jatiluwih Bali (Sawah) -->
-      <article data-category="sawah" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="sawah" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Pondok Bambu Terasering" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -587,7 +587,7 @@
       </article>
 
       <!-- Card 5: Nglanggeran Yogyakarta (Sawah) -->
-      <article data-category="sawah" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="sawah" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Limasan Gunung Purba" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -639,7 +639,7 @@
       </article>
 
       <!-- Card 6: Pentingsari Sleman (Sawah) -->
-      <article data-category="sawah" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="sawah" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Pondok Warga Kali Kuning" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -691,7 +691,7 @@
       </article>
 
       <!-- Card 7: Dieng Kulon (Gunung) -->
-      <article data-category="gunung" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="gunung" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Omah Embun Dieng Plateau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -743,7 +743,7 @@
       </article>
 
       <!-- Card 8: Sade Lombok (Adat) -->
-      <article data-category="adat" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="adat" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=800&q=80" alt="Bale Sasak Warisan Sade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -795,7 +795,7 @@
       </article>
 
       <!-- Card 9: Sembalun Rinjani (Gunung) -->
-      <article data-category="gunung" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="gunung" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80" alt="Kubu Lembah Rinjani" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -847,7 +847,7 @@
       </article>
 
       <!-- Card 10: Cisande Sukabumi (Kebun) -->
-      <article data-category="kebun" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="kebun" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80" alt="Saung Bambu Lembah Cisande" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -899,7 +899,7 @@
       </article>
 
       <!-- Card 11: Pangalengan Bandung (Kebun) -->
-      <article data-category="kebun" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="kebun" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80" alt="Pondok Teh Malabar Asri" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -951,7 +951,7 @@
       </article>
 
       <!-- Card 12: Nagari Pariangan Minang (Adat) -->
-      <article data-category="adat" class="homestay-card w-[320px] sm:w-[350px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
+      <article data-category="adat" class="homestay-card w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none shrink-0 snap-start bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1">
         <div>
           <div class="relative aspect-[16/10] overflow-hidden bg-stone-100">
             <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Rumah Gadang Tuo Pariangan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -1008,8 +1008,8 @@
   </section>
 
   <!-- SECTION: CARA PESAN (4 LANGKAH MUDAH & PASTI - STAGGERED REVEAL) -->
-  <section id="alur-reservasi" class="bg-white border-y border-stone-200 py-20 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+  <section id="alur-reservasi" class="bg-white border-y border-stone-200 py-12 sm:py-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center max-w-2xl mx-auto mb-16">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-2">
@@ -1072,7 +1072,7 @@
   </section>
 
   <!-- SECTION: PAKET WISATA OTENTIK KHAS DESA (DATABASE paket_wisata) -->
-  <section id="paket" class="relative overflow-hidden py-20">
+  <section id="paket" class="relative overflow-hidden py-12 sm:py-20">
     <!-- Static Parallax Background Image Layer (Hutan Bambu & Budaya Desa Adat) -->
     <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
       <div
@@ -1085,7 +1085,7 @@
     </div>
 
     <!-- Content Container -->
-    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
       <div>
@@ -1405,9 +1405,9 @@
   </section>
 
   <!-- SECTION: DAMPAK NYATA EKONOMI DESA (STATISTIK COUNTER - ORANGE) -->
-  <section class="bg-[#ea580c] text-white py-16 shadow-inner relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center divide-y lg:divide-y-0 lg:divide-x divide-orange-400/50">
+  <section class="bg-[#ea580c] text-white py-10 sm:py-16 shadow-inner relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center divide-y lg:divide-y-0 lg:divide-x divide-orange-400/50">
         
         <div class="pt-4 lg:pt-0">
           <span class="block text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">100%</span>
@@ -1438,7 +1438,7 @@
   </section>
 
   <!-- SECTION: GRAND FINALE CINEMATIC CTA DENGAN SCROLL REVEAL FADE-IN & SCALE BACKGROUND -->
-  <section id="grand-finale-cta" class="relative py-32 lg:py-44 overflow-hidden bg-stone-950 text-white flex items-center justify-center">
+  <section id="grand-finale-cta" class="relative py-20 sm:py-32 lg:py-44 overflow-hidden bg-stone-950 text-white flex items-center justify-center">
     
     <!-- Background Image with dynamic scroll zoom & fade-in reveal -->
     <div class="absolute inset-0 z-0 overflow-hidden">
@@ -1452,14 +1452,14 @@
     </div>
 
     <!-- Center Content with reveal animation -->
-    <div id="finale-content" class="relative z-10 max-w-4xl mx-auto px-6 text-center transition-all duration-700 ease-out translate-y-8 opacity-0">
+    <div id="finale-content" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center transition-all duration-700 ease-out translate-y-8 opacity-0">
       
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-stone-900 text-xs font-bold shadow-lg mb-6">
+      <div class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white text-stone-900 text-[11px] sm:text-xs font-bold shadow-lg mb-5 sm:mb-6">
         <span class="material-symbols-outlined text-[#1b4d24] text-base">nest_eco_leaf</span>
         <span>Waktunya Beristirahat dari Hiruk-Pikuk Kota</span>
       </div>
 
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.2] drop-shadow-lg">
+      <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.2] drop-shadow-lg">
         Pulang ke Rumah Desa, <br/>
         <span class="text-emerald-400">Rasakan Kehangatan</span> yang <span class="text-[#ea580c]">Sesungguhnya.</span>
       </h2>

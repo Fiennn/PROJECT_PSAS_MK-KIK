@@ -34,29 +34,37 @@
 <body class="bg-[#faf9f5] text-stone-900 antialiased overflow-hidden select-none">
 
 <div class="h-[100dvh] w-full flex flex-col overflow-hidden">
-    <!-- Konsisten dengan Navbar Utama HomeStay Go -->
-    <x-navbar />
+    <!-- Konsisten dengan Navbar Utama di Tablet/Desktop, full-screen camera mode di Mobile -->
+    <x-navbar class="hidden sm:block" />
 
     <div
         x-data="radarApp()"
         x-init="init()"
-        class="relative flex-1 flex flex-col overflow-hidden"
+        class="relative flex-1 flex flex-col overflow-hidden min-h-0"
     >
         <!-- ============================================================
-             SUB-HEADER KONTROL RADAR (Tanpa garis stroke berlebihan)
+             SUB-HEADER KONTROL RADAR (Ringkas di Mobile, Lega untuk Kamera)
         ============================================================= -->
-        <div class="relative z-40 shrink-0 bg-white/95 backdrop-blur-md shadow-soft px-4 sm:px-6 lg:px-8 py-2.5">
-            <div class="max-w-7xl mx-auto flex flex-col gap-2">
-                <!-- Baris 1: Mode Switch, Pencarian & Lokasi GPS/Preset -->
-                <div class="flex flex-wrap items-center justify-between gap-2.5">
-                    <!-- Kiri: Segmented Mode Toggle -->
-                    <div class="flex items-center gap-3">
-                        <div class="inline-flex items-center rounded-full bg-stone-100 p-1">
+        <div class="relative z-40 shrink-0 bg-white/95 backdrop-blur-md shadow-soft px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5">
+            <div class="max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-2">
+                <!-- Baris 1: Back (Mobile), Mode Switch, Pencarian & Lokasi GPS/Preset -->
+                <div class="flex items-center justify-between gap-2">
+                    <!-- Kiri: Back (Mobile) + Segmented Mode Toggle -->
+                    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                        <a
+                            href="{{ route('home') }}"
+                            class="sm:hidden inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 transition"
+                            aria-label="Kembali ke Beranda"
+                        >
+                            <span class="material-symbols-outlined text-lg">arrow_back</span>
+                        </a>
+
+                        <div class="inline-flex items-center rounded-full bg-stone-100 p-0.5 sm:p-1">
                             <button
                                 type="button"
                                 @click="switchMode('ar')"
                                 :class="mode === 'ar' ? 'bg-[#13391b] text-white shadow-sm' : 'text-stone-600 hover:text-stone-900'"
-                                class="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition-all"
+                                class="inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-3 py-1.5 sm:px-4 text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap"
                             >
                                 <span class="material-symbols-outlined text-sm">videocam</span>
                                 <span>Kamera AR</span>
@@ -65,7 +73,7 @@
                                 type="button"
                                 @click="switchMode('map')"
                                 :class="mode === 'map' ? 'bg-[#13391b] text-white shadow-sm' : 'text-stone-600 hover:text-stone-900'"
-                                class="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition-all"
+                                class="inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-3 py-1.5 sm:px-4 text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap"
                             >
                                 <span class="material-symbols-outlined text-sm">map</span>
                                 <span>Peta &amp; Rute</span>
@@ -81,8 +89,8 @@
                     </div>
 
                     <!-- Tengah/Kanan: Cari, Lokasi Acuan & GPS -->
-                    <div class="flex flex-1 sm:flex-initial items-center justify-end gap-2">
-                        <div class="relative hidden sm:block w-56 lg:w-64">
+                    <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+                        <div class="relative hidden sm:block w-52 lg:w-64">
                             <span class="material-symbols-outlined text-base text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
                             <input
                                 type="text"
@@ -96,7 +104,7 @@
                         <select
                             x-model="selectedPresetSlug"
                             @change="applyPreset(selectedPresetSlug)"
-                            class="max-w-[175px] sm:max-w-[210px] truncate rounded-full bg-stone-100 px-3.5 py-2 text-xs font-semibold text-stone-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-200 cursor-pointer"
+                            class="hidden sm:block max-w-[200px] truncate rounded-full bg-stone-100 px-3.5 py-2 text-xs font-semibold text-stone-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-200 cursor-pointer"
                             title="Pilih Titik Acuan Wilayah"
                         >
                             <option value="custom" x-show="selectedPresetSlug === 'custom'" x-text="locationLabel"></option>
@@ -109,7 +117,7 @@
                             type="button"
                             @click="requestGps()"
                             :disabled="gpsLoading"
-                            class="inline-flex items-center gap-1.5 rounded-full bg-orange-50 hover:bg-orange-100 px-3.5 py-2 text-xs font-bold text-[#ea580c] transition disabled:opacity-60"
+                            class="inline-flex items-center gap-1.5 rounded-full bg-orange-50 hover:bg-orange-100 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-[#ea580c] transition disabled:opacity-60"
                             title="Gunakan Lokasi GPS Perangkat"
                         >
                             <span
@@ -124,8 +132,8 @@
                             type="button"
                             @click="showFilterBar = !showFilterBar"
                             :class="showFilterBar ? 'bg-[#13391b] text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'"
-                            class="inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-bold transition"
-                            title="Filter Lanjutan"
+                            class="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-bold transition"
+                            title="Cari, Wilayah & Filter Lanjutan"
                         >
                             <span class="material-symbols-outlined text-sm">tune</span>
                         </button>
@@ -138,7 +146,7 @@
                         type="button"
                         @click="filters.kategori = ''; fetchShelters()"
                         :class="filters.kategori === '' ? 'bg-[#13391b] text-white shadow-xs' : 'bg-stone-100 text-stone-700 hover:bg-stone-200/80'"
-                        class="shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition"
+                        class="shrink-0 rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] font-bold transition"
                     >
                         Semua (<span x-text="stats.total"></span>)
                     </button>
@@ -147,7 +155,7 @@
                         type="button"
                         @click="filters.booking_only = !filters.booking_only; fetchShelters()"
                         :class="filters.booking_only ? 'bg-[#ea580c] text-white shadow-xs' : 'bg-orange-50 text-[#ea580c] hover:bg-orange-100'"
-                        class="shrink-0 inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition"
+                        class="shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] font-bold transition"
                     >
                         <span class="material-symbols-outlined text-xs">book_online</span>
                         <span>Bisa Booking</span>
@@ -158,34 +166,45 @@
                             type="button"
                             @click="filters.kategori = @js($category); fetchShelters()"
                             :class="filters.kategori === @js($category) ? 'bg-[#13391b] text-white shadow-xs' : 'bg-stone-100 text-stone-700 hover:bg-stone-200/80'"
-                            class="shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition"
+                            class="shrink-0 rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] font-bold transition"
                         >
                             {{ $category }}
                         </button>
                     @endforeach
                 </div>
 
-                <!-- Drawer Tambahan Mobile Search & Radius -->
+                <!-- Drawer Tambahan Mobile Search, Wilayah & Radius -->
                 <div
                     x-show="showFilterBar"
                     x-transition
                     x-cloak
-                    class="flex flex-wrap items-center gap-2 pt-1.5"
+                    class="flex flex-wrap items-center gap-2 pt-1"
                 >
-                    <div class="relative flex-1 min-w-[200px] sm:hidden">
-                        <span class="material-symbols-outlined text-base text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+                    <div class="relative flex-1 min-w-[180px] sm:hidden">
+                        <span class="material-symbols-outlined text-base text-stone-400 absolute left-3 top-1/2 -translate-y-1/2">search</span>
                         <input
                             type="text"
                             x-model="filters.q"
                             @input.debounce.300ms="fetchShelters()"
-                            placeholder="Cari nama homestay atau desa..."
-                            class="w-full rounded-full bg-stone-100 pl-9 pr-4 py-2 text-xs font-medium text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-200"
+                            placeholder="Cari homestay atau desa..."
+                            class="w-full rounded-full bg-stone-100 pl-9 pr-4 py-1.5 text-xs font-medium text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-200"
                         />
                     </div>
                     <select
+                        x-model="selectedPresetSlug"
+                        @change="applyPreset(selectedPresetSlug)"
+                        class="sm:hidden w-full rounded-full bg-stone-100 px-3.5 py-1.5 text-xs font-semibold text-stone-700 focus:bg-white focus:outline-none cursor-pointer"
+                        title="Pilih Titik Acuan Wilayah"
+                    >
+                        <option value="custom" x-show="selectedPresetSlug === 'custom'" x-text="locationLabel"></option>
+                        @foreach ($presets as $preset)
+                            <option value="{{ $preset['key'] }}">{{ $preset['label'] }}</option>
+                        @endforeach
+                    </select>
+                    <select
                         x-model="filters.radius"
                         @change="fetchShelters()"
-                        class="rounded-full bg-stone-100 px-3.5 py-2 text-xs font-semibold text-stone-700 focus:bg-white focus:outline-none cursor-pointer"
+                        class="flex-1 sm:flex-none rounded-full bg-stone-100 px-3.5 py-1.5 sm:py-2 text-xs font-semibold text-stone-700 focus:bg-white focus:outline-none cursor-pointer"
                     >
                         <option value="">Radius: Semua Jarak</option>
                         <option value="2">Dalam radius 2 km</option>
@@ -196,7 +215,7 @@
                     <button
                         type="button"
                         @click="resetFilters()"
-                        class="rounded-full bg-stone-100 hover:bg-stone-200 px-3.5 py-2 text-xs font-bold text-stone-600 transition"
+                        class="rounded-full bg-stone-100 hover:bg-stone-200 px-3.5 py-1.5 sm:py-2 text-xs font-bold text-stone-600 transition"
                     >
                         Reset Filter
                     </button>
@@ -267,15 +286,15 @@
                     @pointercancel="endPan()"
                     class="relative z-10 h-full w-full touch-pan-y cursor-grab active:cursor-grabbing"
                 >
-                    <!-- Kompas Atas (Bersih, tanpa border kotak kaku) -->
-                    <div class="relative z-20 mx-auto max-w-md px-3 pt-3 pointer-events-none">
-                        <div class="rounded-full bg-white/95 backdrop-blur-md px-3.5 py-2 shadow-xl flex items-center justify-between gap-2 pointer-events-auto">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#13391b] text-white text-xs font-extrabold" x-text="cardinalFromDeg(displayHeading)"></span>
+                    <!-- Kompas Atas (Bersih, ringkas di HP) -->
+                    <div class="relative z-20 mx-auto max-w-md px-2.5 pt-2 sm:pt-3 pointer-events-none">
+                        <div class="rounded-full bg-white/95 backdrop-blur-md px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-xl flex items-center justify-between gap-2 pointer-events-auto">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-[#13391b] text-white text-[11px] sm:text-xs font-extrabold" x-text="cardinalFromDeg(displayHeading)"></span>
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-1.5">
                                         <span class="text-xs font-extrabold text-stone-900" x-text="Math.round(displayHeading) + '°'"></span>
-                                        <span class="text-[11px] font-medium text-stone-500 truncate" x-text="compassSource === 'sensor' ? 'Kompas Aktif' : 'Geser layar'"></span>
+                                        <span class="text-[10px] sm:text-[11px] font-medium text-stone-500 truncate" x-text="compassSource === 'sensor' ? 'Kompas Aktif' : 'Geser layar'"></span>
                                     </div>
                                     <template x-if="activeTarget">
                                         <div class="text-[10px] font-bold text-[#ea580c] truncate" x-text="`${activeTarget.nama} • ${turnCueText(targetDelta)}`"></div>
@@ -288,14 +307,14 @@
                                     type="button"
                                     x-show="needsIosPermission"
                                     @click="requestCompassPermission()"
-                                    class="inline-flex items-center gap-1 rounded-full bg-[#ea580c] px-3 py-1.5 text-[11px] font-bold text-white shadow-xs"
+                                    class="inline-flex items-center gap-1 rounded-full bg-[#ea580c] px-2.5 py-1 sm:px-3 sm:py-1.5 text-[10px] sm:text-[11px] font-bold text-white shadow-xs"
                                 >
                                     <span>Kompas</span>
                                 </button>
                                 <button
                                     type="button"
                                     @click="rotateHeading(-25)"
-                                    class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 transition"
+                                    class="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 transition"
                                     title="Putar Kiri"
                                 >
                                     <span class="material-symbols-outlined text-base">chevron_left</span>
@@ -303,7 +322,7 @@
                                 <button
                                     type="button"
                                     @click="rotateHeading(25)"
-                                    class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 transition"
+                                    class="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 transition"
                                     title="Putar Kanan"
                                 >
                                     <span class="material-symbols-outlined text-base">chevron_right</span>
@@ -313,7 +332,7 @@
                     </div>
 
                     <!-- Stage Kartu Floating AR -->
-                    <div class="pointer-events-none absolute inset-x-0 top-20 bottom-36 overflow-hidden">
+                    <div class="pointer-events-none absolute inset-x-0 top-14 bottom-24 sm:top-20 sm:bottom-36 overflow-hidden">
                         <div
                             x-show="loading"
                             class="absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-white/95 px-4 py-1.5 text-xs font-bold text-[#13391b] shadow-lg flex items-center gap-2"
@@ -332,7 +351,7 @@
                                 class="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 text-left transition-transform duration-150 focus:outline-none"
                             >
                                 <div
-                                    class="w-48 sm:w-52 rounded-2xl p-2.5 shadow-2xl backdrop-blur-md transition-all"
+                                    class="w-40 sm:w-52 rounded-2xl p-2 sm:p-2.5 shadow-2xl backdrop-blur-md transition-all"
                                     :class="activeTarget && activeTarget.id === item.id
                                         ? 'bg-white ring-2 ring-[#ea580c]'
                                         : 'bg-white/95 hover:bg-white'"
@@ -374,9 +393,9 @@
                         <!-- Jika arah kamera belum menghadap ke titik manapun -->
                         <div
                             x-show="!loading && visibleArShelters.length === 0 && shelters.length > 0"
-                            class="pointer-events-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 rounded-3xl bg-white/95 backdrop-blur-md p-5 text-center shadow-2xl"
+                            class="pointer-events-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(calc(100vw-2.5rem),280px)] rounded-2xl sm:rounded-3xl bg-white/95 backdrop-blur-md p-4 sm:p-5 text-center shadow-2xl"
                         >
-                            <span class="material-symbols-outlined text-3xl text-[#ea580c]">explore</span>
+                            <span class="material-symbols-outlined text-2xl sm:text-3xl text-[#ea580c]">explore</span>
                             <p class="mt-1 text-xs font-extrabold text-stone-900">Belum ada lokasi di depan arah ini</p>
                             <p class="mt-1 text-[11px] text-stone-500" x-text="shelters[0] ? `Terdekat mengarah ke ${shelters[0].arah_mata_angin} (${Math.round(shelters[0].bearing)}°).` : ''"></p>
                             <button
@@ -392,7 +411,7 @@
 
                         <div
                             x-show="!loading && shelters.length === 0"
-                            class="pointer-events-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 rounded-3xl bg-white/95 p-5 text-center shadow-2xl"
+                            class="pointer-events-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(calc(100vw-2.5rem),280px)] rounded-2xl sm:rounded-3xl bg-white/95 p-4 sm:p-5 text-center shadow-2xl"
                         >
                             <span class="material-symbols-outlined text-3xl text-stone-400">location_off</span>
                             <p class="mt-1 text-xs font-extrabold text-stone-900">Tidak ada lokasi sesuai filter</p>
@@ -407,16 +426,16 @@
                     </div>
                 </div>
 
-                <!-- BOTTOM TARGET GUIDANCE SHEET (Tanpa Stroke) -->
-                <div class="pointer-events-none absolute inset-x-0 bottom-0 z-30 p-3 sm:p-4">
-                    <div class="pointer-events-auto mx-auto max-w-2xl rounded-3xl bg-white/95 backdrop-blur-md p-4 shadow-2xl">
+                <!-- BOTTOM TARGET GUIDANCE SHEET (Ringkas di HP) -->
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 z-30 p-2.5 sm:p-4">
+                    <div class="pointer-events-auto mx-auto max-w-2xl rounded-2xl sm:rounded-3xl bg-white/95 backdrop-blur-md p-3 sm:p-4 shadow-2xl">
                         <template x-if="activeTarget">
                             <div>
-                                <div class="flex items-start justify-between gap-3">
-                                    <div class="flex items-center gap-3 min-w-0">
-                                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#13391b] text-white shadow-sm">
+                                <div class="flex items-start justify-between gap-2.5 sm:gap-3">
+                                    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                                        <div class="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-[#13391b] text-white shadow-sm">
                                             <span
-                                                class="material-symbols-outlined text-2xl text-orange-300 transition-transform duration-75"
+                                                class="material-symbols-outlined text-xl sm:text-2xl text-orange-300 transition-transform duration-75"
                                                 :style="`transform: rotate(${targetDelta}deg)`"
                                             >navigation</span>
                                         </div>
@@ -528,10 +547,10 @@
             <section
                 x-show="mode === 'map'"
                 x-cloak
-                class="h-full w-full grid lg:grid-cols-12 overflow-hidden bg-[#faf9f5]"
+                class="h-full w-full flex flex-col lg:grid lg:grid-cols-12 overflow-hidden bg-[#faf9f5]"
             >
                 <!-- Kiri / Atas: Peta Leaflet -->
-                <div class="relative h-[44vh] lg:h-full lg:col-span-7 bg-stone-100">
+                <div class="relative h-[42%] shrink-0 lg:h-full lg:col-span-7 bg-stone-100">
                     <div id="radar-leaflet-map" class="h-full w-full"></div>
 
                     <!-- Floating Route Info Card saat Rute Aktif -->
@@ -571,7 +590,7 @@
                 </div>
 
                 <!-- Kanan / Bawah: Daftar Direktori Clean Cards (Tanpa Stroke) -->
-                <div class="h-[calc(56vh-5rem)] lg:h-full lg:col-span-5 overflow-y-auto p-4 sm:p-5 space-y-3.5 bg-[#faf9f5]">
+                <div class="flex-1 min-h-0 lg:h-full lg:col-span-5 overflow-y-auto p-3 sm:p-5 space-y-3 sm:space-y-3.5 bg-[#faf9f5]">
                     <div class="flex items-center justify-between px-1">
                         <h2 class="text-base font-extrabold text-stone-900">
                             Direktori Lokasi (<span x-text="shelters.length"></span>)

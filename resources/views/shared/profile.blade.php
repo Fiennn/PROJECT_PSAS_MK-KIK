@@ -44,7 +44,7 @@
         class="relative overflow-hidden bg-[#faf9f5] min-h-screen"
     >
         <!-- Full-Bleed Atmospheric Village Hero Banner (Seragam dengan /homestay & /paket-wisata) -->
-        <section class="relative overflow-hidden bg-[#0e2a14] pt-10 pb-20 sm:pt-12 sm:pb-24 text-white">
+        <section class="relative overflow-hidden bg-[#0e2a14] pt-6 pb-12 sm:pt-12 sm:pb-24 text-white">
             <img
                 src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=80"
                 alt="Lanskap desa wisata"
@@ -53,15 +53,15 @@
             <div class="absolute inset-0 bg-gradient-to-r from-[#0d2712]/90 via-[#13391b]/70 to-[#0d2712]/75"></div>
             <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#faf9f5]/15 to-transparent"></div>
 
-            <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 animate-fade-up">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-                    <div class="flex items-center gap-4 sm:gap-5">
+            <div class="relative z-10 mx-auto max-w-6xl px-3 sm:px-6 lg:px-8 animate-fade-up">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6">
+                    <div class="flex items-center gap-3.5 sm:gap-5">
                         <div class="relative group shrink-0">
                             <template x-if="previewUrl">
-                                <img :src="previewUrl" alt="{{ $user->displayName() }}" class="h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover ring-4 ring-white/25 shadow-lg transition-transform duration-300 group-hover:scale-105">
+                                <img :src="previewUrl" alt="{{ $user->displayName() }}" class="h-16 w-16 sm:h-24 sm:w-24 rounded-full object-cover ring-4 ring-white/25 shadow-lg transition-transform duration-300 group-hover:scale-105">
                             </template>
                             <template x-if="!previewUrl">
-                                <div class="flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full bg-white/15 backdrop-blur-xs text-2xl sm:text-3xl font-extrabold text-orange-300 ring-4 ring-white/25 shadow-lg">
+                                <div class="flex h-16 w-16 sm:h-24 sm:w-24 items-center justify-center rounded-full bg-white/15 backdrop-blur-xs text-xl sm:text-3xl font-extrabold text-orange-300 ring-4 ring-white/25 shadow-lg">
                                     {{ $user->initials() }}
                                 </div>
                             </template>
@@ -70,41 +70,41 @@
                                 <label
                                     for="foto_profil"
                                     title="Ganti foto profil"
-                                    class="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#ea580c] text-white shadow-md ring-2 ring-[#0e2a14] hover:bg-[#c2410c] transition cursor-pointer"
+                                    class="absolute -bottom-1 -right-1 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#ea580c] text-white shadow-md ring-2 ring-[#0e2a14] hover:bg-[#c2410c] transition cursor-pointer"
                                 >
-                                    <span class="material-symbols-outlined text-base">photo_camera</span>
+                                    <span class="material-symbols-outlined text-sm sm:text-base">photo_camera</span>
                                 </label>
                             @endif
                         </div>
 
                         <div class="min-w-0">
-                            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 backdrop-blur-xs px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-orange-300">
+                            <span class="inline-flex items-center gap-1 rounded-full bg-white/15 backdrop-blur-xs px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] font-bold uppercase tracking-wider text-orange-300">
                                 <span class="material-symbols-outlined text-xs">verified_user</span>
                                 <span>{{ $roleLabel }}</span>
                             </span>
-                            <h1 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight truncate">{{ $user->displayName() }}</h1>
-                            <p class="mt-1 text-xs sm:text-sm text-emerald-100/85 flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <h1 class="mt-1.5 sm:mt-2 text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight truncate">{{ $user->displayName() }}</h1>
+                            <p class="mt-0.5 text-[11px] sm:text-sm text-emerald-100/85 flex flex-wrap items-center gap-x-2 gap-y-0.5 truncate">
                                 <span>{{ '@' . $user->username }}</span>
                                 <span aria-hidden="true">&bull;</span>
-                                <span>{{ $user->email }}</span>
+                                <span class="truncate">{{ $user->email }}</span>
                             </p>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
                         @if ($role === 'wisatawan')
-                            <a href="{{ route('wisatawan.booking.index') }}" class="inline-flex items-center gap-2 rounded-full bg-[#ea580c] hover:bg-[#c2410c] px-5 py-3 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5">
-                                <span class="material-symbols-outlined text-base">confirmation_number</span>
+                            <a href="{{ route('wisatawan.booking.index') }}" class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#ea580c] hover:bg-[#c2410c] px-4 py-2 sm:px-5 sm:py-3 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+                                <span class="material-symbols-outlined text-sm sm:text-base">confirmation_number</span>
                                 <span>Pesanan &amp; E-Tiket Saya</span>
                             </a>
                         @elseif ($role === 'pemilik')
-                            <a href="{{ route('pemilik.dashboard') }}" class="inline-flex items-center gap-2 rounded-full bg-[#ea580c] hover:bg-[#c2410c] px-5 py-3 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5">
-                                <span class="material-symbols-outlined text-base">cottage</span>
+                            <a href="{{ route('pemilik.dashboard') }}" class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#ea580c] hover:bg-[#c2410c] px-4 py-2 sm:px-5 sm:py-3 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+                                <span class="material-symbols-outlined text-sm sm:text-base">cottage</span>
                                 <span>Kelola Homestay Saya</span>
                             </a>
                         @elseif ($role === 'admin')
-                            <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2 rounded-full bg-[#ea580c] hover:bg-[#c2410c] px-5 py-3 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5">
-                                <span class="material-symbols-outlined text-base">admin_panel_settings</span>
+                            <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#ea580c] hover:bg-[#c2410c] px-4 py-2 sm:px-5 sm:py-3 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+                                <span class="material-symbols-outlined text-sm sm:text-base">admin_panel_settings</span>
                                 <span>Panel Admin Pokdarwis</span>
                             </a>
                         @endif
@@ -125,9 +125,9 @@
                 <div class="absolute inset-0 bg-gradient-to-b from-[#faf9f5]/45 via-[#faf9f5]/75 to-[#faf9f5]"></div>
             </div>
 
-            <div class="relative z-10 mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8 space-y-7">
+            <div class="relative z-10 mx-auto max-w-6xl px-3 pb-12 sm:px-6 lg:px-8 sm:pb-16 space-y-5 sm:space-y-7">
                 <!-- Floating Pill Navigation Bar (Menggantikan Sidebar Kiri yang Dobel dengan Dropdown) -->
-                <div class="-mt-8 animate-fade-up">
+                <div class="-mt-6 sm:-mt-8 animate-fade-up">
                     <nav aria-label="Menu Pengaturan Akun" class="inline-flex max-w-full items-center gap-1.5 overflow-x-auto no-scrollbar rounded-3xl bg-white/95 backdrop-blur-md p-2 shadow-lift">
                         @foreach ($tabs as $key => $item)
                             <a
@@ -318,18 +318,18 @@
                                 </a>
                             </div>
 
-                            <div class="grid grid-cols-3 gap-4">
-                                <div class="rounded-2xl bg-[#faf9f5] p-5 transition-transform duration-200 hover:-translate-y-0.5">
-                                    <p class="text-[11px] font-bold uppercase text-stone-400">Total Reservasi</p>
-                                    <p class="mt-1 text-2xl sm:text-3xl font-extrabold text-stone-900">{{ $activity['total_booking'] }}</p>
+                            <div class="grid grid-cols-3 gap-2 sm:gap-4">
+                                <div class="rounded-2xl bg-[#faf9f5] p-3 sm:p-5 transition-transform duration-200 hover:-translate-y-0.5">
+                                    <p class="text-[10px] sm:text-[11px] font-bold uppercase text-stone-400">Total</p>
+                                    <p class="mt-0.5 sm:mt-1 text-xl sm:text-3xl font-extrabold text-stone-900">{{ $activity['total_booking'] }}</p>
                                 </div>
-                                <div class="rounded-2xl bg-orange-50 p-5 transition-transform duration-200 hover:-translate-y-0.5">
-                                    <p class="text-[11px] font-bold uppercase text-[#ea580c]">Sedang Berjalan</p>
-                                    <p class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#ea580c]">{{ $activity['aktif_booking'] }}</p>
+                                <div class="rounded-2xl bg-orange-50 p-3 sm:p-5 transition-transform duration-200 hover:-translate-y-0.5">
+                                    <p class="text-[10px] sm:text-[11px] font-bold uppercase text-[#ea580c]">Berjalan</p>
+                                    <p class="mt-0.5 sm:mt-1 text-xl sm:text-3xl font-extrabold text-[#ea580c]">{{ $activity['aktif_booking'] }}</p>
                                 </div>
-                                <div class="rounded-2xl bg-emerald-50 p-5 transition-transform duration-200 hover:-translate-y-0.5">
-                                    <p class="text-[11px] font-bold uppercase text-[#13391b]">Kunjungan Selesai</p>
-                                    <p class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#13391b]">{{ $activity['selesai_booking'] }}</p>
+                                <div class="rounded-2xl bg-emerald-50 p-3 sm:p-5 transition-transform duration-200 hover:-translate-y-0.5">
+                                    <p class="text-[10px] sm:text-[11px] font-bold uppercase text-[#13391b]">Selesai</p>
+                                    <p class="mt-0.5 sm:mt-1 text-xl sm:text-3xl font-extrabold text-[#13391b]">{{ $activity['selesai_booking'] }}</p>
                                 </div>
                             </div>
 

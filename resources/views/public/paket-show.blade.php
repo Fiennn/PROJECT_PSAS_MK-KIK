@@ -29,9 +29,9 @@
             <div class="absolute inset-0 bg-gradient-to-b from-[#faf9f5]/85 via-transparent to-[#faf9f5]"></div>
         </div>
 
-        <div class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10 space-y-8">
+        <div class="relative z-10 mx-auto max-w-7xl px-3 py-5 sm:px-6 lg:px-8 sm:py-10 space-y-5 sm:space-y-8">
         <!-- Breadcrumb -->
-        <nav class="flex items-center gap-2 text-xs font-semibold text-stone-500">
+        <nav class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold text-stone-500">
             <a href="{{ route('home') }}" class="hover:text-[#13391b] transition">Beranda</a>
             <span class="material-symbols-outlined text-sm">chevron_right</span>
             <a href="{{ route('paket.index') }}" class="hover:text-[#13391b] transition">Paket Wisata</a>
@@ -40,8 +40,8 @@
         </nav>
 
         <!-- Hero Card -->
-        <div class="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] items-stretch">
-            <div class="relative rounded-3xl overflow-hidden shadow-soft bg-stone-100 min-h-[280px] sm:min-h-[380px]">
+        <div class="grid gap-4 sm:gap-6 lg:grid-cols-[1.15fr_0.85fr] items-stretch">
+            <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-soft bg-stone-100 min-h-[220px] sm:min-h-[380px]">
                 <img
                     src="{{ $paket->coverPhoto() }}"
                     alt="{{ $paket->nama_paket }}"

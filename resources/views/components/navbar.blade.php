@@ -62,8 +62,8 @@
 @endphp
 
 <!-- TOP NAVBAR -->
-<header x-data="{ open: false, userMenu: false, logoutConfirm: false }" @keydown.escape.window="userMenu = false; logoutConfirm = false" class="sticky top-0 z-50 bg-[#faf9f5]/95 backdrop-blur-md shadow-2xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+<header x-data="{ open: false, userMenu: false, logoutConfirm: false }" @keydown.escape.window="userMenu = false; logoutConfirm = false; open = false" {{ $attributes->merge(['class' => 'sticky top-0 z-50 bg-[#faf9f5]/95 backdrop-blur-md shadow-2xs']) }}>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-20 flex items-center justify-between gap-3 sm:gap-4">
 
         <!-- Logo Brand -->
         <a href="{{ route('home') }}" class="flex items-center gap-3 group focus:outline-none shrink-0">
@@ -200,17 +200,28 @@
         <!-- Mobile Hamburger Button -->
         <button
             type="button"
-            class="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-stone-900 shadow-soft transition-colors hover:bg-stone-50 cursor-pointer"
+            class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-stone-900 shadow-soft transition-colors hover:bg-stone-50 cursor-pointer"
             @click="open = !open"
             :aria-expanded="open"
             aria-label="Buka Menu"
         >
-            <span class="material-symbols-outlined text-2xl" x-text="open ? 'close' : 'menu'">menu</span>
+            <span class="material-symbols-outlined text-xl" x-text="open ? 'close' : 'menu'">menu</span>
         </button>
     </div>
 
     <!-- Mobile Drawer Menu -->
-    <div id="mobile-menu" x-show="open" x-cloak class="bg-[#faf9f5] px-5 pb-6 pt-4 md:hidden shadow-lift">
+    <div
+        id="mobile-menu"
+        x-show="open"
+        x-cloak
+        x-transition:enter="transition ease-out duration-150"
+        x-transition:enter-start="opacity-0 -translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-100"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0 -translate-y-2"
+        class="bg-[#faf9f5] px-4 pb-5 pt-3 md:hidden shadow-lift max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
+    >
         <nav class="flex flex-col gap-2">
             @foreach ($navItems as $item)
                 <a

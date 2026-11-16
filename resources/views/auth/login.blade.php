@@ -3,7 +3,7 @@
 @section('title', 'Masuk')
 
 @section('content')
-    <section class="relative overflow-hidden py-10 sm:py-16" x-data="{
+    <section class="relative overflow-hidden py-4 sm:py-12" x-data="{
         showWaModal: false,
         showSocialModal: false,
         socialProvider: '',
@@ -34,21 +34,21 @@
         <div class="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-emerald-200/40 blur-3xl" aria-hidden="true"></div>
         <div class="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-3xl" aria-hidden="true"></div>
 
-        <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="grid overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xl lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="relative mx-auto max-w-6xl px-3 sm:px-6 lg:px-8">
+            <div class="grid overflow-hidden rounded-2xl sm:rounded-3xl bg-white shadow-soft lg:grid-cols-[1.05fr_0.95fr]">
                 <!-- Form Login -->
-                <div class="p-6 sm:p-10 lg:p-12">
-                    <div class="mb-6">
+                <div class="p-5 sm:p-10 lg:p-12">
+                    <div class="hidden lg:block mb-6">
                         <x-logo />
                     </div>
 
-                    <p class="text-xs font-bold uppercase tracking-wider text-[#ea580c]">Selamat Datang Kembali</p>
-                    <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">Masuk ke Akun Anda</h1>
-                    <p class="mt-2 text-sm leading-relaxed text-stone-500">
+                    <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#ea580c]">Selamat Datang Kembali</p>
+                    <h1 class="mt-1 text-xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">Masuk ke Akun Anda</h1>
+                    <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-stone-500">
                         Akses reservasi liburan atau kelola homestay Anda dalam satu dashboard terpadu desa wisata.
                     </p>
 
-                    <form method="POST" action="{{ route('login') }}" class="mt-7 space-y-4">
+                    <form method="POST" action="{{ route('login') }}" class="mt-5 sm:mt-7 space-y-3.5 sm:space-y-4">
                         @csrf
 
                         <x-form.input
@@ -69,9 +69,9 @@
                             required
                         />
 
-                        <div class="flex items-center justify-between gap-4 pt-1">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4 pt-1">
                             <p class="text-xs text-stone-500">Gunakan akun yang telah didaftarkan.</p>
-                            <a href="{{ route('register') }}" class="text-xs font-bold text-[#13391b] hover:text-[#ea580c] transition-colors">
+                            <a href="{{ route('register') }}" class="text-xs font-bold text-[#13391b] hover:text-[#ea580c] transition-colors shrink-0">
                                 Belum punya akun? Daftar
                             </a>
                         </div>
@@ -142,7 +142,7 @@
                 </div>
 
                 <!-- Aside Inspirasi & Demo Credentials (Luxury Deep Forest Green with Subtle Rural Landscape Texture) -->
-                <aside class="relative overflow-hidden bg-[#0d2813] p-6 text-white sm:p-10 lg:p-12 flex flex-col justify-between">
+                <aside class="relative overflow-hidden bg-[#0d2813] p-5 text-white sm:p-10 lg:p-12 flex flex-col justify-between">
                     <!-- Subtle village background texture -->
                     <div class="absolute inset-0 z-0 pointer-events-none">
                         <img

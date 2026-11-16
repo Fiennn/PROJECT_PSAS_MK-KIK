@@ -41,7 +41,8 @@
         <p class="rounded-2xl border border-stone-200 p-8 text-center text-xs text-stone-500 bg-stone-50">Tidak ada data pendapatan pada periode yang dipilih.</p>
     @else
         <h3 class="mb-3 text-sm font-extrabold text-stone-900">Rekapitulasi Omset Per Homestay</h3>
-        <table class="mb-8 w-full border-collapse text-left text-xs">
+        <div class="overflow-x-auto mb-8">
+        <table class="w-full min-w-[460px] border-collapse text-left text-xs">
             <thead>
                 <tr class="border-b-2 border-stone-300 text-[10px] uppercase tracking-wider text-stone-400 font-bold">
                     <th class="py-2.5 pr-3">Homestay Warga</th>
@@ -59,9 +60,11 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
 
         <h3 class="mb-3 text-sm font-extrabold text-stone-900">Rincian Seluruh Transaksi</h3>
-        <table class="w-full border-collapse text-left text-xs">
+        <div class="overflow-x-auto">
+        <table class="w-full min-w-[560px] border-collapse text-left text-xs">
             <thead>
                 <tr class="border-b-2 border-stone-300 text-[10px] uppercase tracking-wider text-stone-400 font-bold">
                     <th class="py-2.5 pr-3">#ID</th>
@@ -89,5 +92,6 @@
                 </tr>
             </tfoot>
         </table>
+        </div>
     @endif
 @endsection

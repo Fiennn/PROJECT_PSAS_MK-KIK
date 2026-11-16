@@ -7,9 +7,12 @@ echo "Starting deployment setup..."
 php artisan config:clear
 php artisan cache:clear
 
-# Run database migrations and seeders if tables don't exist
+# Run database migrations and safely seed empty initial tables
 echo "Running migrations..."
 php artisan migrate --force --isolated
+
+echo "Ensuring initial village data exists..."
+php artisan app:seed-if-empty --no-interaction || true
 
 # Optimizations
 php artisan config:cache

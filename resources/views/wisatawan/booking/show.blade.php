@@ -68,26 +68,26 @@
                 </div>
             </div>
         @endif
-        <!-- Step Progress Timeline -->
+        <!-- Step Progress Timeline (Horizontal Swipe Rapi di HP) -->
         @if (! $isCancelledOrRejected)
-            <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-soft">
-                <div class="flex items-center justify-between gap-2 mb-4">
-                    <p class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Progres Pemesanan Anda</p>
+            <div class="rounded-2xl sm:rounded-3xl bg-white p-4 sm:p-6 shadow-soft">
+                <div class="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+                    <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-stone-500">Progres Pemesanan Anda</p>
                     <x-badge :status="$statusVal" />
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:grid sm:grid-cols-5 sm:gap-3">
                     @foreach ($steps as $num => $step)
                         @php
                             $done = $num < $currentStep || ($num === 5 && in_array($statusVal, ['dikonfirmasi', 'selesai'], true));
                             $active = $num === $currentStep && ! ($num === 5 && in_array($statusVal, ['dikonfirmasi', 'selesai'], true));
                         @endphp
-                        <div class="rounded-2xl p-3 flex items-center gap-2.5 {{ $done ? 'bg-emerald-50 text-[#13391b]' : ($active ? 'bg-orange-50 text-[#ea580c]' : 'bg-[#faf9f5] text-stone-400') }}">
-                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold {{ $done ? 'bg-[#13391b] text-white' : ($active ? 'bg-[#ea580c] text-white' : 'bg-white text-stone-400') }}">
-                                <span class="material-symbols-outlined text-base">{{ $done ? 'check' : $step['icon'] }}</span>
+                        <div class="min-w-[140px] sm:min-w-0 shrink-0 rounded-2xl p-2.5 sm:p-3 flex items-center gap-2 sm:gap-2.5 {{ $done ? 'bg-emerald-50 text-[#13391b]' : ($active ? 'bg-orange-50 text-[#ea580c]' : 'bg-[#faf9f5] text-stone-400') }}">
+                            <span class="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold {{ $done ? 'bg-[#13391b] text-white' : ($active ? 'bg-[#ea580c] text-white' : 'bg-white text-stone-400') }}">
+                                <span class="material-symbols-outlined text-sm sm:text-base">{{ $done ? 'check' : $step['icon'] }}</span>
                             </span>
                             <div class="min-w-0">
-                                <span class="block text-[10px] font-bold opacity-75">Tahap {{ $num }}</span>
-                                <span class="block text-xs font-extrabold truncate">{{ $step['label'] }}</span>
+                                <span class="block text-[9px] sm:text-[10px] font-bold opacity-75">Tahap {{ $num }}</span>
+                                <span class="block text-[11px] sm:text-xs font-extrabold truncate">{{ $step['label'] }}</span>
                             </div>
                         </div>
                     @endforeach

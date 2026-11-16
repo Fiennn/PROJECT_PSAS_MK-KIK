@@ -202,4 +202,22 @@ class PaketWisataAndProfileTest extends TestCase
 
         $this->assertTrue(Hash::check('PasswordBaru123', $user->fresh()->password));
     }
+
+    public function test_catalog_hides_facilities_fieldset_when_empty_and_seed_if_empty_populates_fresh_database(): void
+    {
+        $this->get(route('homestay.index'))
+            ->assertOk()
+            ->assertDontSee('Fasilitas Diinginkan');
+
+        Storage::fake('local');
+
+        $this->artisan('app:seed-if-empty')->assertSuccessful();
+
+        $this->assertGreaterThan(0, Homestay::disetujui()->count());
+        $this->assertGreaterThan(0, \App\Models\ArShelter::where('is_aktif', true)->count());
+
+        $this->get(route('homestay.index'))
+            ->assertOk()
+            ->assertSee('Fasilitas Diinginkan');
+    }
 }

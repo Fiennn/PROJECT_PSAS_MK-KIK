@@ -22,34 +22,34 @@
 
     <!-- Header Section -->
     <section class="bg-white shadow-xs">
-        <div class="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
-            <nav class="flex items-center gap-2 text-xs text-stone-500 font-medium mb-3" aria-label="Breadcrumb">
+        <div class="mx-auto max-w-7xl px-3 py-4 sm:px-6 lg:px-8 sm:py-7">
+            <nav class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-stone-500 font-medium mb-2.5 sm:mb-3 overflow-x-auto no-scrollbar whitespace-nowrap" aria-label="Breadcrumb">
                 <a href="{{ route('homestay.index') }}" class="hover:text-[#13391b] transition-colors">Homestay</a>
                 <span class="text-stone-300">/</span>
-                <a href="{{ route('homestay.show', $homestay) }}" class="hover:text-[#13391b] transition-colors">{{ $homestay->nama_homestay }}</a>
+                <a href="{{ route('homestay.show', $homestay) }}" class="hover:text-[#13391b] transition-colors truncate max-w-[140px] sm:max-w-none">{{ $homestay->nama_homestay }}</a>
                 <span class="text-stone-300">/</span>
                 <span class="text-stone-900 font-bold">Formulir Pemesanan</span>
             </nav>
 
-            <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div class="flex flex-col gap-3.5 sm:gap-5 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-[#13391b] text-xs font-bold mb-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-[#13391b] text-[10px] sm:text-xs font-bold mb-1.5 sm:mb-2">
                         <span class="material-symbols-outlined text-sm text-[#ea580c]">event_seat</span>
                         <span>Langkah 1 dari 3 · Atur Jadwal &amp; Tamu</span>
                     </span>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">Selesaikan Detail Menginap Anda</h1>
-                    <p class="mt-1 text-sm text-stone-500 max-w-xl">
+                    <h1 class="text-xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">Selesaikan Detail Menginap Anda</h1>
+                    <p class="mt-1 text-xs sm:text-sm text-stone-500 max-w-xl">
                         Kalender langsung memeriksa bentrok jadwal secara otomatis sebelum pesanan dibuat.
                     </p>
                 </div>
 
                 <!-- Unit Preview Card (Tanpa Stroke) -->
-                <div class="rounded-3xl bg-[#faf9f5] p-3.5 pr-5 flex items-center gap-4 shrink-0">
-                    <img src="{{ $photoUrl }}" alt="{{ $homestay->nama_homestay }}" class="h-16 w-16 rounded-2xl object-cover shrink-0" />
-                    <div>
-                        <p class="text-[11px] font-semibold text-stone-500">{{ $homestay->nama_homestay }}</p>
-                        <p class="text-base font-extrabold text-stone-900">{{ $kamar->nama_kamar }}</p>
-                        <p class="text-xs font-bold text-[#13391b]">Maks. {{ $kamar->kapasitas }} tamu · {{ rupiah($kamar->harga_per_malam) }}/malam</p>
+                <div class="rounded-2xl sm:rounded-3xl bg-[#faf9f5] p-3 sm:p-3.5 sm:pr-5 flex items-center gap-3 sm:gap-4 shrink-0">
+                    <img src="{{ $photoUrl }}" alt="{{ $homestay->nama_homestay }}" class="h-14 w-14 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl object-cover shrink-0" />
+                    <div class="min-w-0">
+                        <p class="text-[10px] sm:text-[11px] font-semibold text-stone-500 truncate">{{ $homestay->nama_homestay }}</p>
+                        <p class="text-sm sm:text-base font-extrabold text-stone-900 truncate">{{ $kamar->nama_kamar }}</p>
+                        <p class="text-[11px] sm:text-xs font-bold text-[#13391b]">Maks. {{ $kamar->kapasitas }} tamu · {{ rupiah($kamar->harga_per_malam) }}/malam</p>
                     </div>
                 </div>
             </div>
@@ -57,7 +57,7 @@
     </section>
 
     <!-- Main Booking Form -->
-    <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+    <section class="mx-auto max-w-7xl px-3 py-5 sm:px-6 lg:px-8 sm:py-10">
         <form
             method="POST"
             action="{{ route('wisatawan.booking.store') }}"
