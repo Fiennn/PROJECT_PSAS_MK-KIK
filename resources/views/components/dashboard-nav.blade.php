@@ -24,14 +24,14 @@
 @endphp
 
 <nav class="no-print -mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 no-scrollbar" aria-label="Navigasi dashboard">
-    <div class="inline-flex min-w-max gap-1.5 rounded-full border border-stone-200 bg-white p-1.5 shadow-xs">
+    <div class="inline-flex min-w-max gap-2 rounded-full border border-stone-200/90 bg-white p-2 shadow-xs">
         @foreach ($links as $link)
             @if (Route::has($link['route']))
                 <a
                     href="{{ route($link['route']) }}"
-                    class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-all {{ request()->routeIs($link['active']) ? 'bg-[#13391b] text-white shadow-xs' : 'text-stone-600 hover:text-[#13391b] hover:bg-stone-50' }}"
+                    class="inline-flex items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-bold transition-all {{ request()->routeIs($link['active']) ? 'bg-[#13391b] hover:bg-[#0e2c14] text-white shadow-sm' : 'text-stone-600 hover:text-[#13391b] hover:bg-stone-100/70' }}"
                 >
-                    <span class="material-symbols-outlined text-[16px]">{{ $link['icon'] }}</span>
+                    <span class="material-symbols-outlined text-lg">{{ $link['icon'] }}</span>
                     <span>{{ $link['label'] }}</span>
                 </a>
             @endif

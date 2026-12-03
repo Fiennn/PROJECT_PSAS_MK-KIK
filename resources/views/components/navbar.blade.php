@@ -69,12 +69,9 @@
                         <span class="block text-xs font-bold text-stone-900">{{ $user->displayName() }}</span>
                         <span class="block text-[10px] font-semibold uppercase tracking-wider text-emerald-700">{{ $user->role->value }}</span>
                     </div>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-red-50 text-stone-600 hover:text-red-600 flex items-center justify-center transition-colors cursor-pointer" title="Keluar">
-                            <span class="material-symbols-outlined text-base">logout</span>
-                        </button>
-                    </form>
+                    <button type="button" @click="$dispatch('open-logout-modal')" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-red-50 text-stone-600 hover:text-red-600 flex items-center justify-center transition-colors cursor-pointer" title="Keluar">
+                        <span class="material-symbols-outlined text-base">logout</span>
+                    </button>
                 </div>
             @endguest
         </div>
@@ -129,12 +126,9 @@
                         <p class="text-sm font-bold text-stone-900">{{ $user->displayName() }}</p>
                         <p class="text-xs uppercase font-semibold text-emerald-700">{{ $user->role->value }}</p>
                     </div>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="bg-red-50 text-red-600 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-red-100 cursor-pointer">
-                            Keluar
-                        </button>
-                    </form>
+                    <button type="button" @click="$dispatch('open-logout-modal')" class="bg-red-50 text-red-600 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-red-100 cursor-pointer">
+                        Keluar
+                    </button>
                 </div>
             @else
                 <div class="mt-4 pt-4 border-t border-stone-200 grid grid-cols-2 gap-3">

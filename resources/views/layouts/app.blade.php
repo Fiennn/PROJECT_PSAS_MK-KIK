@@ -29,6 +29,8 @@
 
     <x-footer />
 
+    <x-logout-modal />
+
     @stack('scripts')
 </body>
 </html>
